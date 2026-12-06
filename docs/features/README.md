@@ -6,6 +6,8 @@ This module converts every retained image into a documented feature row and prep
 
 The unchanged raw HDF5 and data-v1 split are reused. All **17,655 retained rows** have **54 scalar/quality descriptors plus 1764 HOG values**. After scalar imputation/scaling and 64-component HOG PCA/scaling, every row has **118 numeric inputs**. Metadata and labels are never input features.
 
+Data v2 note: data v2 exchanges 40 of the 12,359 training images (see [DATA.md](../DATA.md#data-preparation-v2-neighbor-group-repair)). The per-image raw descriptors are unaffected, but the training-only preprocessing and partition exports described here were fitted on data v1; refit them on the v2 training rows before modeling.
+
 | Partition | Rows | Processed inputs |
 | --- | ---: | ---: |
 | train | 12359 | 118 |

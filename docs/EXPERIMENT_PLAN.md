@@ -1,11 +1,11 @@
 # Experiment plan
 
-Local data preparation v1 and training-only data-level exploration are complete; see [DATA.md](DATA.md), [the EDA record](eda/README.md), and `metadata/data_v1/summary.json`. Handcrafted feature extraction, training-only preprocessing and handcrafted-feature UMAP are also complete; see [the feature record](features/README.md). Classifier training, pretrained-representation exploration and performance findings remain planned.
+Local data preparation v1 and training-only data-level exploration are complete; see [DATA.md](DATA.md), [the EDA record](eda/README.md), and `metadata/data_v1/summary.json`. Data v2 repairs the v1 split so that neighboring galaxies appearing in each other's cutouts stay in one partition; see `metadata/data_v2/summary.json`. Handcrafted feature extraction, training-only preprocessing and handcrafted-feature UMAP are also complete; see [the feature record](features/README.md). Classifier training, pretrained-representation exploration and performance findings remain planned.
 
 ## Fair comparison and leakage control
 
-- All ten models must use the frozen v1 original-row indices in `metadata/data_v1/`: 12,359 train / 2,650 validation / 2,646 test, approximately 70/15/15.
-- Split seed is fixed at 42, before any model evaluation. The v1 split must not be regenerated to improve results.
+- All ten models must use the frozen v2 original-row indices in `metadata/data_v2/`: 12,359 train / 2,650 validation / 2,646 test, approximately 70/15/15. Data v1 is kept for provenance.
+- Split seed is fixed at 42, before any model evaluation. The split must not be changed to improve results. Data v2 changed only the assignments needed to keep neighbor groups together, by a fixed rule and seed, without reference to any model result.
 - Keep the held-out test partition closed until the model choices and comparison procedure are frozen.
 - Fit feature scaling and principal component analysis (PCA) on training data only. During cross-validation, fit these steps within each training fold.
 - Apply augmentation to deep-model training data only.

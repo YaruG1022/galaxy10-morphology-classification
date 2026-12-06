@@ -1,6 +1,6 @@
 # Dataset plan
 
-**Status: local data preparation v1 completed on November 3, 2026.** The raw file is unchanged. A reviewed sample manifest and fixed partition indices are saved under `metadata/data_v1/`. No trained model or performance result is included.
+**Status: local data preparation v1 completed on November 3, 2026; data v2 split repair completed on November 10, 2026.** The raw file is unchanged. A reviewed sample manifest and fixed partition indices are saved under `metadata/data_v1/`. Data v2 in `metadata/data_v2/` keeps neighboring galaxies that appear in each other's cutouts in one partition and is the split to use; see [Data preparation v2](#data-preparation-v2-neighbor-group-repair). No trained model or performance result is included.
 
 ## Source
 
@@ -88,7 +88,7 @@ Seed: **42**. Original row indices are **zero-based positions in the unchanged r
 
 The resulting proportions are approximately 70.003%, 15.010%, and 14.987%; small differences are due to integer per-class allocation. Each of the ten classes appears in every partition.
 
-Use `train_indices.json`, `validation_indices.json`, and `test_indices.json` for all ten models. Do not create another random split. Fit feature scaling, PCA, imputation, and scratch-model normalization on training data only (inside training folds for cross-validation). No learned preprocessing statistics have been fitted during preparation. Keep the test set closed until choices are frozen.
+For modeling, use the data v2 index files described below; they supersede these v1 files, which stay unchanged for provenance. Do not create another random split. Fit feature scaling, PCA, imputation, and scratch-model normalization on training data only (inside training folds for cross-validation). No learned preprocessing statistics have been fitted during preparation. Keep the test set closed until choices are frozen.
 
 Independent validation checked source/manifest hashes, labels against raw data, exclusions, complete/disjoint membership, per-class counts, and absence of known candidate edges crossing partitions. Run `python validate_data_preparation.py` to repeat it. This checks recorded invariants, not astronomical label correctness.
 
@@ -100,7 +100,56 @@ Independent validation checked source/manifest hashes, labels against raw data, 
 - `metadata/data_v1/initial_screen_matches.csv` and `image_screen_assessment.csv`: complete screening trail.
 - `metadata/data_v1/scan.json`: source identity, method thresholds, versions and cache checksum.
 - `metadata/data_v1/summary.json`: frozen seed, counts, hashes, limitations.
-- `metadata/data_v1/{train,validation,test}_indices.json`: original-row indices for loading.
+- `metadata/data_v1/{train,validation,test}_indices.json`: original-row indices of the v1 split; superseded by data v2 for modeling.
 - `data/processed/preparation_v1/`: ignored caches and visual review sheets.
 
 Raw images and local caches stay under ignored `data/`. Small text metadata are under `metadata/` for deliberate version control. This preparation was performed locally; Kamiak environment setup and data transfer have not been verified. No repository upload is implied.
+
+## Data preparation v2: neighbor-group repair
+
+Completed on November 10, 2026 by Zijian Zhang with Claude Code assistance; independent team review is not yet recorded. Records are in `metadata/data_v2/`. Run `python validate_data_v2.py` to repeat the checks.
+
+### Why v1 needed a repair
+
+Data v1 screened sky pairs only within 5 arcseconds. Each image is a 256 x 256 cutout, 67.1 arcseconds wide at 0.262 arcsec/pixel (16,866 raw images) or 134.1 arcseconds wide at 0.524 arcsec/pixel (809 raw images). Galaxies a few to a few tens of arcseconds apart, mostly members of the same merging system, therefore appear in each other's cutouts, and the two images show largely the same field, shifted. Data v1 allowed such images to fall into different partitions, which lets a model see a shifted view of some validation or test images during training.
+
+### Linking rule
+
+Two retained images are linked when either image's centre lies inside the other image's cutout: both tangent-plane offsets (RA x cos Dec and Dec) are below the larger of the two half-widths, 128 pixels times the pixel scale (33.5 or 67.1 arcseconds). Linked images form groups as connected components. Data v1 candidate pairs are linked too, but none of them has two retained members.
+
+The rule finds 114 pairs among the retained images, 5.0 to 60.3 arcseconds apart (median 12.1). They form 112 groups of two or three images (225 images in total), and 89 of the pairs are Merging-Merging. Data v1 placed 47 of these groups in more than one partition.
+
+Grouping removes no image; it only constrains partition membership. A link does not mean that the two images show the same galaxy, and a source visible only near a cutout edge is not linked.
+
+### Allocation
+
+Data v2 starts from the v1 assignment and keeps the 20 v1 exclusions. Each group that spans partitions moves to the partition holding most of its members; ties prefer train, then validation, then test, the v1 tie order. Every v1 per-class count is then restored by moving randomly chosen ungrouped images of the same class in the opposite direction (`numpy.random.default_rng(42)`).
+
+| Change from v1 | Images |
+| --- | ---: |
+| Group consolidated: validation to train | 23 |
+| Group consolidated: test to train | 17 |
+| Group consolidated: test to validation | 7 |
+| Quota restored: train to validation | 16 |
+| Quota restored: train to test | 24 |
+| **Total** | **87** |
+
+Per-class counts in every partition are identical to v1 (see the table above). Of the 87 changed images, 63 are Merging. Validation and test each exchange about 1% of their images (23 and 24), and training exchanges 40 of 12,359.
+
+### Validation
+
+`validate_data_v2.py` recomputes the links with a declination sweep instead of a KD-tree. It then checks the recorded hashes and the raw MD5; exclusions, labels and redshift flags unchanged from v1; complete, disjoint membership; per-class counts equal to v1; no linked pair or group across partitions; every change from v1 recorded and explained; and that the assignment is reproduced from v1 and the seed. All checks pass; see `metadata/data_v2/validation_report.json`.
+
+### Downstream impact
+
+- Use the v2 index files for all models.
+- The EDA statistics and the handcrafted-feature preprocessing were fitted on the v1 training rows. Raw per-image descriptors are unchanged, but refit training-only steps (imputation, scaling, PCA and scratch-model normalization) on the v2 training rows and regenerate partition-split feature exports.
+- Rerun any experiment that used the v1 split.
+
+### Files
+
+- `sample_manifest.csv`: same columns as v1; `group_id` is the smallest original row in the neighbor group and `split` is the v2 partition.
+- `train_indices.json`, `validation_indices.json`, `test_indices.json`: original-row indices for loading.
+- `neighbor_pairs.csv`: the 114 linked pairs with separations, offsets and v1/v2 partitions.
+- `changes_from_v1.csv`: the 87 changed rows with reasons.
+- `summary.json`: counts, rule, seed, hashes and software versions. `validation_report.json`: the checks above.

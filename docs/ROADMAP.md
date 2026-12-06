@@ -26,6 +26,7 @@ This schedule is carried forward from the October 7, 2026 proposal. Local data p
 - [x] Planning documents, ignore rules, and collaboration templates.
 - [x] Local data-only dependencies and verified data acquisition.
 - [x] Data inspection, documented visual duplicate review, cleaning manifest, and frozen v1 split.
+- [x] Data v2 split repair: neighboring galaxies that appear in each other's cutouts kept in one partition; 87 assignments changed, per-class counts unchanged, independent validation passed.
 - [ ] Kamiak environment, data transfer, and compute access verification.
 - [x] Training-only data-level exploration: seven reviewed figures, interpretations, aggregate tables, executed notebook, and independent checks.
 - [x] Handcrafted feature v1 matrices, documented proxies and masks, train-only preprocessing, and training handcrafted-feature UMAP.

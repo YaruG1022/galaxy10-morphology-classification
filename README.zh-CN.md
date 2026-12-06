@@ -32,17 +32,19 @@
 
 共排除 20 张图片：1 张所有像素值相同的图片、17 张冗余截图，以及 2 张相互重叠但类别标注冲突的图片。最终保留 17,655 张。原始文件保持不变，排除决定记录在样本清单（sample manifest）中。重复筛查有范围限制，不能保证所有重复情况均已消除。
 
-所有方法必须使用同一份固定数据划分（data split）：
+所有方法必须使用同一份固定数据划分（data split），当前版本为 data v2：
 
 | 用途 | 图片数 | 原始行号文件（original-row index file） |
 | --- | ---: | --- |
-| 训练集（training set） | 12,359 | [train_indices.json](metadata/data_v1/train_indices.json) |
-| 验证集（validation set） | 2,650 | [validation_indices.json](metadata/data_v1/validation_indices.json) |
-| 测试集（test set） | 2,646 | [test_indices.json](metadata/data_v1/test_indices.json) |
+| 训练集（training set） | 12,359 | [train_indices.json](metadata/data_v2/train_indices.json) |
+| 验证集（validation set） | 2,650 | [validation_indices.json](metadata/data_v2/validation_indices.json) |
+| 测试集（test set） | 2,646 | [test_indices.json](metadata/data_v2/test_indices.json) |
 
 比例约为 70/15/15，随机种子（random seed）为 42。上述文件保存的是从 0 开始的原始行号（original row indices），图片仍从同一个原始文件读取，没有复制成三个图片文件夹。
 
-完整记录见[数据说明](docs/DATA.md)，逐张图片的保留、排除及划分记录见 [sample_manifest.csv](metadata/data_v1/sample_manifest.csv)。
+data v2 在不改变排除决定和各类别数量的前提下修正了 v1 的划分。相邻的星系（大多属于同一个并合系统）会出现在彼此的切图里，v1 把其中 47 组分到了不同的划分。data v2 让每组只属于一个划分，在 17,655 个分配中改动了 87 个：验证集和测试集各替换约 1% 的图片（23 张和 24 张），训练集替换 40 张。data v1 保持不变，用于溯源。下文的探索性分析和特征模块基于 v1 训练集计算，建模前需要在 v2 训练集上重新拟合只用训练集的预处理。
+
+完整记录见[数据说明](docs/DATA.md)，逐张图片的保留、排除及划分记录见 [sample_manifest.csv](metadata/data_v2/sample_manifest.csv)。
 
 ### 2. 探索性数据分析（EDA）
 
@@ -84,9 +86,10 @@
 python -m pip install -r requirements-data.txt
 python check_data.py
 python validate_data_preparation.py
+python validate_data_v2.py
 ```
 
-`check_data.py` 检查未修改的原始文件，因此仍会报告已记录的原始问题。`validate_data_preparation.py` 检查清理记录、原始文件校验值（checksum）和固定数据划分（data split），包括是否完整、是否互不重叠，以及已知重复候选（duplicate candidates）是否跨越不同划分。
+`check_data.py` 检查未修改的原始文件，因此仍会报告已记录的原始问题。`validate_data_preparation.py` 检查清理记录、原始文件校验值（checksum）和固定数据划分（data split），包括是否完整、是否互不重叠，以及已知重复候选（duplicate candidates）是否跨越不同划分。`validate_data_v2.py` 独立重新计算相邻星系之间的关联，并检查 v2 划分：排除决定和各类别数量不变，没有关联组跨越不同划分，相对 v1 的每处改动都有记录，且能由 v1 和随机种子复现。
 
 重新生成探索性分析（EDA）：
 
@@ -112,14 +115,15 @@ python -m unittest discover -s tests -v
 
 当前机器已准备好项目虚拟环境（virtual environment），也可使用 `.venv\Scripts\python.exe`。特征提取（feature extraction）会处理全部保留图片，耗时取决于机器配置。
 
-`prepare_data.py` 用于重建筛查和清理过程，默认拒绝覆盖已经完成的固定版本。若要重新检查，应使用新的输出和缓存目录（cache directories），先执行 `--scan-only`，记录复核决定后再执行 `--finalize`；具体说明见[数据记录](docs/DATA.md)。分类模型训练命令将在对应模块实现后添加。
+`prepare_data.py` 用于重建筛查和清理过程，默认拒绝覆盖已经完成的固定版本。若要重新检查，应使用新的输出和缓存目录（cache directories），先执行 `--scan-only`，记录复核决定后再执行 `--finalize`；具体说明见[数据记录](docs/DATA.md)。`prepare_split_v2.py` 由 data v1 生成 data v2，同样拒绝覆盖已有版本。分类模型训练命令将在对应模块实现后添加。
 
 ## 文件位置
 
 | 路径 | 内容 |
 | --- | --- |
 | `data/raw/` | 原始图片文件，仅保存在本地 |
-| `metadata/data_v1/` | 固定数据划分（data split）、样本清单（sample manifest）、清理决定及校验记录 |
+| `metadata/data_v1/` | 最初的固定数据划分（data split）、样本清单（sample manifest）、清理决定及校验记录，保留用于溯源 |
+| `metadata/data_v2/` | 当前的固定数据划分（在 v1 基础上让相邻星系组只属于一个划分）、样本清单、相邻星系对、相对 v1 的改动及校验记录 |
 | `data/processed/preparation_v1/` | 本地缩略图缓存（thumbnail cache）及图片复核表 |
 | `docs/eda/` | 探索性分析（EDA）的图表、统计表和解释 |
 | `data/processed/eda_v1/` | 本地逐张图片诊断（per-image diagnostics）及缓存数组（cached arrays） |
@@ -134,7 +138,7 @@ python -m unittest discover -s tests -v
 | [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE) | 任务和实验模板 |
 | [.gitignore](.gitignore) | 本地环境、密钥、数据、模型产物（model artifacts）及 `AGENTS.md` 的忽略规则（ignore rules） |
 
-`metadata/data_v1/` 中的 `review_decisions.json` 记录排除决定和复核来源；`summary.json` 记录数量、随机种子（random seed）、文件哈希值（file hashes）和筛查限制。
+`metadata/data_v1/` 中的 `review_decisions.json` 记录排除决定和复核来源；`summary.json` 记录数量、随机种子（random seed）、文件哈希值（file hashes）和筛查限制。`metadata/data_v2/` 中的 `neighbor_pairs.csv` 列出 114 对相关联的图片，`changes_from_v1.csv` 列出 87 处改动及原因。
 
 `data/processed/features_v1/` 中的 `raw_features.npz` 保存原始描述量（raw descriptors）；`train_features.npz`、`validation_features.npz`、`test_features.npz` 保存各部分已经处理的 118 维特征（features）。类别和原始行号另存，不包含在输入数组 `X` 中。标量特征表（scalar feature table）中的 `original_index`、`label` 和 `split` 同样只是附带信息，不是模型输入。
 

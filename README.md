@@ -32,17 +32,19 @@ Checked the source checksum, image dimensions, data types, and class labels; scr
 
 Excluded 20 images: one constant image, 17 redundant cutouts, and two overlapping cutouts with conflicting class labels. The retained dataset contains 17,655 images. The raw file is unchanged, and exclusions are recorded in the sample manifest. Duplicate screening has documented limits and cannot guarantee that every duplicate has been removed.
 
-All models must use the same frozen split:
+All models must use the same frozen split. The current version is data v2:
 
 | Partition | Images | Original-row index file |
 | --- | ---: | --- |
-| Training | 12,359 | [train_indices.json](metadata/data_v1/train_indices.json) |
-| Validation | 2,650 | [validation_indices.json](metadata/data_v1/validation_indices.json) |
-| Test | 2,646 | [test_indices.json](metadata/data_v1/test_indices.json) |
+| Training | 12,359 | [train_indices.json](metadata/data_v2/train_indices.json) |
+| Validation | 2,650 | [validation_indices.json](metadata/data_v2/validation_indices.json) |
+| Test | 2,646 | [test_indices.json](metadata/data_v2/test_indices.json) |
 
 The proportions are approximately 70/15/15, with random seed 42. These files contain zero-based row indices into the unchanged raw file. Images are read from that single file rather than copied into three image folders.
 
-See [the data record](docs/DATA.md) for details and [sample_manifest.csv](metadata/data_v1/sample_manifest.csv) for each image's inclusion, exclusion, and partition assignment.
+Data v2 repairs the v1 split without changing the exclusions or any per-class count. Neighboring galaxies, mostly members of the same merging system, appear in each other's cutouts, and v1 placed 47 such groups in more than one partition. Data v2 keeps each group in one partition and changes 87 of the 17,655 assignments: validation and test each exchange about 1% of their images (23 and 24), and training exchanges 40. Data v1 stays unchanged for provenance. The EDA and feature modules below were computed on the v1 training rows, so refit training-only preprocessing on the v2 training rows before modeling.
+
+See [the data record](docs/DATA.md) for details and [sample_manifest.csv](metadata/data_v2/sample_manifest.csv) for each image's inclusion, exclusion, and partition assignment.
 
 ### 2. Exploratory data analysis
 
@@ -84,9 +86,10 @@ Check the raw file and saved split:
 python -m pip install -r requirements-data.txt
 python check_data.py
 python validate_data_preparation.py
+python validate_data_v2.py
 ```
 
-`check_data.py` audits the unchanged raw file and will still report its recorded issues. `validate_data_preparation.py` checks cleaning records, the source checksum, and the frozen split, including complete/disjoint membership and separation of known duplicate candidates.
+`check_data.py` audits the unchanged raw file and will still report its recorded issues. `validate_data_preparation.py` checks cleaning records, the source checksum, and the frozen split, including complete/disjoint membership and separation of known duplicate candidates. `validate_data_v2.py` recomputes the neighbor links independently and checks the v2 split: unchanged exclusions and per-class counts, no linked group across partitions, every change from v1 recorded, and reproduction from v1 and the seed.
 
 Rebuild exploratory analysis:
 
@@ -112,14 +115,15 @@ python -m unittest discover -s tests -v
 
 A project virtual environment is prepared on the current machine and can be invoked as `.venv\Scripts\python.exe`. Feature extraction processes every retained image; runtime depends on the machine.
 
-`prepare_data.py` rebuilds screening and preparation and refuses to overwrite a completed frozen version. To review again, use new output/cache directories, run `--scan-only`, record review decisions, and then run `--finalize`; see [the data record](docs/DATA.md). Classifier training commands will be added when that module is implemented.
+`prepare_data.py` rebuilds screening and preparation and refuses to overwrite a completed frozen version. To review again, use new output/cache directories, run `--scan-only`, record review decisions, and then run `--finalize`; see [the data record](docs/DATA.md). `prepare_split_v2.py` derives data v2 from data v1 and also refuses to overwrite a frozen version. Classifier training commands will be added when that module is implemented.
 
 ## File locations
 
 | Path | Contents |
 | --- | --- |
 | `data/raw/` | Raw image file, kept locally |
-| `metadata/data_v1/` | Frozen split, sample manifest, cleaning decisions, and validation records |
+| `metadata/data_v1/` | Original frozen split, sample manifest, cleaning decisions, and validation records; kept for provenance |
+| `metadata/data_v2/` | Current frozen split (v1 with neighbor groups kept together), sample manifest, neighbor pairs, changes from v1, and validation records |
 | `data/processed/preparation_v1/` | Local thumbnail cache and visual review sheets |
 | `docs/eda/` | Exploratory figures, aggregate tables, and interpretations |
 | `data/processed/eda_v1/` | Local per-image diagnostics and cached arrays |
@@ -134,7 +138,7 @@ A project virtual environment is prepared on the current machine and can be invo
 | [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE) | Task and experiment templates |
 | [.gitignore](.gitignore) | Exclusions for local environments, secrets, datasets, model artifacts, and `AGENTS.md` |
 
-Under `metadata/data_v1/`, `review_decisions.json` records exclusions and review provenance; `summary.json` records counts, seed, file hashes, and screening limits.
+Under `metadata/data_v1/`, `review_decisions.json` records exclusions and review provenance; `summary.json` records counts, seed, file hashes, and screening limits. Under `metadata/data_v2/`, `neighbor_pairs.csv` lists the 114 linked pairs and `changes_from_v1.csv` the 87 changed assignments with their reasons.
 
 Under `data/processed/features_v1/`, `raw_features.npz` contains raw descriptors; `train_features.npz`, `validation_features.npz`, and `test_features.npz` contain the processed 118-feature rows for each partition. Labels and original row indices are stored separately from the input array `X`. The scalar feature table's `original_index`, `label`, and `split` columns are also metadata, not model inputs.
 
