@@ -1,0 +1,51 @@
+host=cn184 job=31677412 restart=0 cpus=16 start=2026-11-10T16:58:43-08:00
+sky pairs: {'1': 0, '3': 6, '10': 67, '30': 120}
+hash pairs <=2: 382 {'0': 31, '1': 0, '2': 351}
+literal rule would drop: 416 | applied rule require-sky drops: 0 label conflicts: 0
+groups: 17557 multi-member: 116 max size 3
+                         train   val  test
+Disturbed                  757   162   162
+Merging                   1296   279   278
+Round Smooth              1848   396   396
+In-between Round Smooth   1415   303   303
+Cigar-Shaped Smooth        232    51    50
+Barred Spiral             1428   306   306
+Unbarred Tight Spiral     1277   273   273
+Unbarred Loose Spiral     1820   390   390
+Edge-on without Bulge      993   213   213
+Edge-on with Bulge        1306   280   279
+Total                    12372  2653  2650
+class weights: {'Disturbed': 1.6343, 'Merging': 0.9546, 'Round Smooth': 0.6695, 'In-between Round Smooth': 0.8743, 'Cigar-Shaped Smooth': 5.3328, 'Barred Spiral': 0.8664, 'Unbarred Tight Spiral': 0.9688, 'Unbarred Loose Spiral': 0.6798, 'Edge-on without Bulge': 1.2459, 'Edge-on with Bulge': 0.9473}
+train channel mean/std: [0.16749293 0.16260671 0.15889431] [0.12873184 0.1180164  0.11155696]
+done in 43.3 s
+saved /weka/data/lab/yan/zijian/575/figures/class_distribution.png
+saved /weka/data/lab/yan/zijian/575/figures/sample_grid.png
+saved /weka/data/lab/yan/zijian/575/figures/metadata_by_class.png
+largest/smallest ratio: 7.93
+                         redshift  pxscale
+Disturbed                0.064681    0.262
+Merging                  0.090726    0.262
+Round Smooth             0.092701    0.262
+In-between Round Smooth  0.079672    0.262
+Cigar-Shaped Smooth      0.063787    0.262
+Barred Spiral            0.066431    0.262
+Unbarred Tight Spiral    0.062448    0.262
+Unbarred Loose Spiral    0.075146    0.262
+Edge-on without Bulge    0.035140    0.262
+Edge-on with Bulge       0.074904    0.262
+saved /weka/data/lab/yan/zijian/575/figures/gini_m20.png
+saved /weka/data/lab/yan/zijian/575/figures/feature_boxplots.png
+                         concentration_C  asymmetry_A  ...  gini_G    M20
+Disturbed                          2.209        0.142  ...   0.330 -1.535
+Merging                            2.051        0.204  ...   0.345 -1.100
+Round Smooth                       2.197        0.065  ...   0.343 -1.617
+In-between Round Smooth            2.202        0.059  ...   0.358 -1.616
+Cigar-Shaped Smooth                2.323        0.051  ...   0.349 -1.559
+Barred Spiral                      2.099        0.087  ...   0.322 -1.501
+Unbarred Tight Spiral              2.056        0.081  ...   0.320 -1.547
+Unbarred Loose Spiral              2.160        0.114  ...   0.322 -1.551
+Edge-on without Bulge              2.826        0.081  ...   0.324 -1.487
+Edge-on with Bulge                 2.631        0.063  ...   0.342 -1.675
+
+[10 rows x 5 columns]
+end=2026-11-10T16:59:33-08:00

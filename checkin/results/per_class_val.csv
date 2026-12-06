@@ -1,0 +1,121 @@
+model,display,family,class,precision,recall,f1,support
+majority,Majority baseline,baseline,Disturbed,0.0,0.0,0.0,162
+majority,Majority baseline,baseline,Merging,0.0,0.0,0.0,279
+majority,Majority baseline,baseline,Round Smooth,0.14926498303807012,1.0,0.2597572974745818,396
+majority,Majority baseline,baseline,In-between Round Smooth,0.0,0.0,0.0,303
+majority,Majority baseline,baseline,Cigar-Shaped Smooth,0.0,0.0,0.0,51
+majority,Majority baseline,baseline,Barred Spiral,0.0,0.0,0.0,306
+majority,Majority baseline,baseline,Unbarred Tight Spiral,0.0,0.0,0.0,273
+majority,Majority baseline,baseline,Unbarred Loose Spiral,0.0,0.0,0.0,390
+majority,Majority baseline,baseline,Edge-on without Bulge,0.0,0.0,0.0,213
+majority,Majority baseline,baseline,Edge-on with Bulge,0.0,0.0,0.0,280
+logreg,Logistic regression,classical,Disturbed,0.29591836734693877,0.35802469135802467,0.3240223463687151,162
+logreg,Logistic regression,classical,Merging,0.6462585034013606,0.6810035842293907,0.6631762652705061,279
+logreg,Logistic regression,classical,Round Smooth,0.722972972972973,0.8106060606060606,0.7642857142857142,396
+logreg,Logistic regression,classical,In-between Round Smooth,0.69,0.6831683168316832,0.6865671641791045,303
+logreg,Logistic regression,classical,Cigar-Shaped Smooth,0.3178294573643411,0.803921568627451,0.45555555555555555,51
+logreg,Logistic regression,classical,Barred Spiral,0.5846774193548387,0.4738562091503268,0.5234657039711191,306
+logreg,Logistic regression,classical,Unbarred Tight Spiral,0.5276073619631901,0.63003663003663,0.5742904841402338,273
+logreg,Logistic regression,classical,Unbarred Loose Spiral,0.5767634854771784,0.3564102564102564,0.4405705229793978,390
+logreg,Logistic regression,classical,Edge-on without Bulge,0.7665198237885462,0.8169014084507042,0.7909090909090909,213
+logreg,Logistic regression,classical,Edge-on with Bulge,0.7701612903225806,0.6821428571428572,0.7234848484848485,280
+knn,k-NN,classical,Disturbed,0.12121212121212122,0.024691358024691357,0.041025641025641026,162
+knn,k-NN,classical,Merging,0.6358381502890174,0.3942652329749104,0.48672566371681414,279
+knn,k-NN,classical,Round Smooth,0.48520710059171596,0.6212121212121212,0.5448504983388704,396
+knn,k-NN,classical,In-between Round Smooth,0.3260135135135135,0.636963696369637,0.4312849162011173,303
+knn,k-NN,classical,Cigar-Shaped Smooth,0.3076923076923077,0.0784313725490196,0.125,51
+knn,k-NN,classical,Barred Spiral,0.521505376344086,0.31699346405228757,0.3943089430894309,306
+knn,k-NN,classical,Unbarred Tight Spiral,0.37777777777777777,0.31135531135531136,0.3413654618473896,273
+knn,k-NN,classical,Unbarred Loose Spiral,0.34080717488789236,0.38974358974358975,0.36363636363636365,390
+knn,k-NN,classical,Edge-on without Bulge,0.6610169491525424,0.7323943661971831,0.6948775055679287,213
+knn,k-NN,classical,Edge-on with Bulge,0.6570247933884298,0.5678571428571428,0.6091954022988506,280
+svm_rbf,SVM (RBF),classical,Disturbed,0.22131147540983606,0.16666666666666666,0.19014084507042253,162
+svm_rbf,SVM (RBF),classical,Merging,0.6011904761904762,0.7240143369175627,0.656910569105691,279
+svm_rbf,SVM (RBF),classical,Round Smooth,0.7120535714285714,0.8055555555555556,0.7559241706161137,396
+svm_rbf,SVM (RBF),classical,In-between Round Smooth,0.6170212765957447,0.66996699669967,0.6424050632911392,303
+svm_rbf,SVM (RBF),classical,Cigar-Shaped Smooth,0.3958333333333333,0.37254901960784315,0.3838383838383838,51
+svm_rbf,SVM (RBF),classical,Barred Spiral,0.5311355311355311,0.4738562091503268,0.5008635578583766,306
+svm_rbf,SVM (RBF),classical,Unbarred Tight Spiral,0.4981949458483754,0.5054945054945055,0.5018181818181818,273
+svm_rbf,SVM (RBF),classical,Unbarred Loose Spiral,0.4550898203592814,0.38974358974358975,0.4198895027624309,390
+svm_rbf,SVM (RBF),classical,Edge-on without Bulge,0.7819905213270142,0.7746478873239436,0.7783018867924528,213
+svm_rbf,SVM (RBF),classical,Edge-on with Bulge,0.7636363636363637,0.75,0.7567567567567568,280
+random_forest,Random forest,classical,Disturbed,0.5164835164835165,0.29012345679012347,0.3715415019762846,162
+random_forest,Random forest,classical,Merging,0.5945273631840796,0.8566308243727598,0.7019089574155654,279
+random_forest,Random forest,classical,Round Smooth,0.7961165048543689,0.8282828282828283,0.8118811881188119,396
+random_forest,Random forest,classical,In-between Round Smooth,0.7018072289156626,0.768976897689769,0.7338582677165354,303
+random_forest,Random forest,classical,Cigar-Shaped Smooth,0.5869565217391305,0.5294117647058824,0.5567010309278351,51
+random_forest,Random forest,classical,Barred Spiral,0.6330275229357798,0.45098039215686275,0.5267175572519084,306
+random_forest,Random forest,classical,Unbarred Tight Spiral,0.5534351145038168,0.5311355311355311,0.5420560747663551,273
+random_forest,Random forest,classical,Unbarred Loose Spiral,0.5193798449612403,0.5153846153846153,0.5173745173745173,390
+random_forest,Random forest,classical,Edge-on without Bulge,0.812206572769953,0.812206572769953,0.812206572769953,213
+random_forest,Random forest,classical,Edge-on with Bulge,0.7931034482758621,0.8214285714285714,0.8070175438596491,280
+xgboost,XGBoost,classical,Disturbed,0.4129032258064516,0.3950617283950617,0.4037854889589905,162
+xgboost,XGBoost,classical,Merging,0.6574585635359116,0.8530465949820788,0.7425897035881436,279
+xgboost,XGBoost,classical,Round Smooth,0.824390243902439,0.8535353535353535,0.8387096774193549,396
+xgboost,XGBoost,classical,In-between Round Smooth,0.7428571428571429,0.7722772277227723,0.7572815533980582,303
+xgboost,XGBoost,classical,Cigar-Shaped Smooth,0.5254237288135594,0.6078431372549019,0.5636363636363636,51
+xgboost,XGBoost,classical,Barred Spiral,0.6666666666666666,0.5294117647058824,0.5901639344262295,306
+xgboost,XGBoost,classical,Unbarred Tight Spiral,0.5708955223880597,0.5604395604395604,0.5656192236598891,273
+xgboost,XGBoost,classical,Unbarred Loose Spiral,0.5545977011494253,0.4948717948717949,0.5230352303523035,390
+xgboost,XGBoost,classical,Edge-on without Bulge,0.7964601769911505,0.8450704225352113,0.8200455580865603,213
+xgboost,XGBoost,classical,Edge-on with Bulge,0.8352059925093633,0.7964285714285714,0.8153564899451554,280
+custom_cnn,Custom CNN,scratch CNN,Disturbed,0.5,0.5555555555555556,0.5263157894736842,162
+custom_cnn,Custom CNN,scratch CNN,Merging,0.9070631970260223,0.8745519713261649,0.8905109489051095,279
+custom_cnn,Custom CNN,scratch CNN,Round Smooth,0.9077669902912622,0.9444444444444444,0.9257425742574258,396
+custom_cnn,Custom CNN,scratch CNN,In-between Round Smooth,0.9527272727272728,0.8646864686468647,0.9065743944636678,303
+custom_cnn,Custom CNN,scratch CNN,Cigar-Shaped Smooth,0.7966101694915254,0.9215686274509803,0.8545454545454545,51
+custom_cnn,Custom CNN,scratch CNN,Barred Spiral,0.8571428571428571,0.8235294117647058,0.84,306
+custom_cnn,Custom CNN,scratch CNN,Unbarred Tight Spiral,0.685131195335277,0.8608058608058609,0.762987012987013,273
+custom_cnn,Custom CNN,scratch CNN,Unbarred Loose Spiral,0.8070175438596491,0.5897435897435898,0.6814814814814815,390
+custom_cnn,Custom CNN,scratch CNN,Edge-on without Bulge,0.8818181818181818,0.9107981220657277,0.8960739030023095,213
+custom_cnn,Custom CNN,scratch CNN,Edge-on with Bulge,0.8449367088607594,0.9535714285714286,0.8959731543624161,280
+resnet50,ResNet-50,pretrained CNN,Disturbed,0.5164835164835165,0.5802469135802469,0.5465116279069767,162
+resnet50,ResNet-50,pretrained CNN,Merging,0.8843537414965986,0.931899641577061,0.9075043630017452,279
+resnet50,ResNet-50,pretrained CNN,Round Smooth,0.9507772020725389,0.9267676767676768,0.9386189258312021,396
+resnet50,ResNet-50,pretrained CNN,In-between Round Smooth,0.9310344827586207,0.8910891089108911,0.9106239460370995,303
+resnet50,ResNet-50,pretrained CNN,Cigar-Shaped Smooth,0.7704918032786885,0.9215686274509803,0.8392857142857143,51
+resnet50,ResNet-50,pretrained CNN,Barred Spiral,0.8225806451612904,0.8333333333333334,0.827922077922078,306
+resnet50,ResNet-50,pretrained CNN,Unbarred Tight Spiral,0.7178683385579937,0.8388278388278388,0.7736486486486487,273
+resnet50,ResNet-50,pretrained CNN,Unbarred Loose Spiral,0.825503355704698,0.6307692307692307,0.7151162790697675,390
+resnet50,ResNet-50,pretrained CNN,Edge-on without Bulge,0.9170506912442397,0.9342723004694836,0.9255813953488372,213
+resnet50,ResNet-50,pretrained CNN,Edge-on with Bulge,0.918918918918919,0.9714285714285714,0.9444444444444444,280
+resnet50_noweight,ResNet-50 (no class weights),pretrained CNN,Disturbed,0.6216216216216216,0.5679012345679012,0.5935483870967742,162
+resnet50_noweight,ResNet-50 (no class weights),pretrained CNN,Merging,0.8989547038327527,0.9247311827956989,0.911660777385159,279
+resnet50_noweight,ResNet-50 (no class weights),pretrained CNN,Round Smooth,0.9514066496163683,0.9393939393939394,0.9453621346886912,396
+resnet50_noweight,ResNet-50 (no class weights),pretrained CNN,In-between Round Smooth,0.9411764705882353,0.8976897689768977,0.918918918918919,303
+resnet50_noweight,ResNet-50 (no class weights),pretrained CNN,Cigar-Shaped Smooth,0.8070175438596491,0.9019607843137255,0.8518518518518519,51
+resnet50_noweight,ResNet-50 (no class weights),pretrained CNN,Barred Spiral,0.8594771241830066,0.8594771241830066,0.8594771241830066,306
+resnet50_noweight,ResNet-50 (no class weights),pretrained CNN,Unbarred Tight Spiral,0.707395498392283,0.8058608058608059,0.7534246575342466,273
+resnet50_noweight,ResNet-50 (no class weights),pretrained CNN,Unbarred Loose Spiral,0.7971014492753623,0.7051282051282052,0.7482993197278912,390
+resnet50_noweight,ResNet-50 (no class weights),pretrained CNN,Edge-on without Bulge,0.9238095238095239,0.9107981220657277,0.91725768321513,213
+resnet50_noweight,ResNet-50 (no class weights),pretrained CNN,Edge-on with Bulge,0.8770226537216829,0.9678571428571429,0.9202037351443124,280
+convnext_tiny,ConvNeXt-Tiny,pretrained CNN,Disturbed,0.6666666666666666,0.654320987654321,0.660436137071651,162
+convnext_tiny,ConvNeXt-Tiny,pretrained CNN,Merging,0.9244604316546763,0.921146953405018,0.9228007181328546,279
+convnext_tiny,ConvNeXt-Tiny,pretrained CNN,Round Smooth,0.945,0.9545454545454546,0.949748743718593,396
+convnext_tiny,ConvNeXt-Tiny,pretrained CNN,In-between Round Smooth,0.9372937293729373,0.9372937293729373,0.9372937293729373,303
+convnext_tiny,ConvNeXt-Tiny,pretrained CNN,Cigar-Shaped Smooth,0.8,0.9411764705882353,0.8648648648648649,51
+convnext_tiny,ConvNeXt-Tiny,pretrained CNN,Barred Spiral,0.8823529411764706,0.8823529411764706,0.8823529411764706,306
+convnext_tiny,ConvNeXt-Tiny,pretrained CNN,Unbarred Tight Spiral,0.7740863787375415,0.8534798534798534,0.8118466898954704,273
+convnext_tiny,ConvNeXt-Tiny,pretrained CNN,Unbarred Loose Spiral,0.8605341246290801,0.7435897435897436,0.797799174690509,390
+convnext_tiny,ConvNeXt-Tiny,pretrained CNN,Edge-on without Bulge,0.9140271493212669,0.9483568075117371,0.9308755760368663,213
+convnext_tiny,ConvNeXt-Tiny,pretrained CNN,Edge-on with Bulge,0.9409722222222222,0.9678571428571429,0.954225352112676,280
+vit_small,ViT-Small,pretrained transformer,Disturbed,0.6094674556213018,0.6358024691358025,0.622356495468278,162
+vit_small,ViT-Small,pretrained transformer,Merging,0.9379562043795621,0.921146953405018,0.9294755877034359,279
+vit_small,ViT-Small,pretrained transformer,Round Smooth,0.9552631578947368,0.9166666666666666,0.9355670103092784,396
+vit_small,ViT-Small,pretrained transformer,In-between Round Smooth,0.9313725490196079,0.9405940594059405,0.9359605911330049,303
+vit_small,ViT-Small,pretrained transformer,Cigar-Shaped Smooth,0.7666666666666667,0.9019607843137255,0.8288288288288288,51
+vit_small,ViT-Small,pretrained transformer,Barred Spiral,0.8823529411764706,0.8823529411764706,0.8823529411764706,306
+vit_small,ViT-Small,pretrained transformer,Unbarred Tight Spiral,0.7697594501718213,0.8205128205128205,0.7943262411347518,273
+vit_small,ViT-Small,pretrained transformer,Unbarred Loose Spiral,0.8066298342541437,0.7487179487179487,0.776595744680851,390
+vit_small,ViT-Small,pretrained transformer,Edge-on without Bulge,0.9013452914798207,0.9436619718309859,0.9220183486238532,213
+vit_small,ViT-Small,pretrained transformer,Edge-on with Bulge,0.9468085106382979,0.9535714285714286,0.9501779359430605,280
+swin_tiny,Swin-Tiny,pretrained transformer,Disturbed,0.6578947368421053,0.6172839506172839,0.6369426751592356,162
+swin_tiny,Swin-Tiny,pretrained transformer,Merging,0.927007299270073,0.910394265232975,0.918625678119349,279
+swin_tiny,Swin-Tiny,pretrained transformer,Round Smooth,0.9540816326530612,0.9444444444444444,0.949238578680203,396
+swin_tiny,Swin-Tiny,pretrained transformer,In-between Round Smooth,0.9623287671232876,0.9273927392739274,0.9445378151260504,303
+swin_tiny,Swin-Tiny,pretrained transformer,Cigar-Shaped Smooth,0.7777777777777778,0.9607843137254902,0.8596491228070176,51
+swin_tiny,Swin-Tiny,pretrained transformer,Barred Spiral,0.8540372670807453,0.8986928104575164,0.8757961783439491,306
+swin_tiny,Swin-Tiny,pretrained transformer,Unbarred Tight Spiral,0.7468354430379747,0.8644688644688645,0.801358234295416,273
+swin_tiny,Swin-Tiny,pretrained transformer,Unbarred Loose Spiral,0.8233532934131736,0.7051282051282052,0.7596685082872928,390
+swin_tiny,Swin-Tiny,pretrained transformer,Edge-on without Bulge,0.9178082191780822,0.9436619718309859,0.9305555555555556,213
+swin_tiny,Swin-Tiny,pretrained transformer,Edge-on with Bulge,0.9307958477508651,0.9607142857142857,0.945518453427065,280

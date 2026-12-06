@@ -1,0 +1,63 @@
+host=cn184 job=31677400 restart=0 cpus=16 start=2026-11-10T16:52:27-08:00
+keys: ['ans', 'dec', 'images', 'pxscale', 'ra', 'redshift']
+  ans: shape=(17675,) dtype=uint8
+  dec: shape=(17675,) dtype=float64
+  images: shape=(17675, 256, 256, 3) dtype=uint8
+  pxscale: shape=(17675,) dtype=float64
+  ra: shape=(17675,) dtype=float64
+  redshift: shape=(17675,) dtype=float64
+N = 17675
+  0 Disturbed                  1081
+  1 Merging                    1853
+  2 Round Smooth               2640
+  3 In-between Round Smooth    2021
+  4 Cigar-Shaped Smooth        333
+  5 Barred Spiral              2040
+  6 Unbarred Tight Spiral      1823
+  7 Unbarred Loose Spiral      2600
+  8 Edge-on without Bulge      1419
+  9 Edge-on with Bulge         1865
+ra {'nan': 0, 'inf': 0, 'negative': 0, 'zero': 0, 'placeholder_le_-99': 0, 'min': 0.0072686503074837, 'max': 359.95124914658606, 'median': 188.0340118408203, 'out_of_range': 0}
+dec {'nan': 0, 'inf': 0, 'negative': 1734, 'zero': 0, 'placeholder_le_-99': 0, 'min': -19.05389984073398, 'max': 69.76712799072266, 'median': 22.9924259185791, 'out_of_range': 0}
+redshift {'nan': 92, 'inf': 0, 'negative': 1, 'zero': 2, 'placeholder_le_-99': 0, 'min': -0.0001244358, 'max': 1.441647, 'median': 0.07344477}
+pxscale {'nan': 0, 'inf': 0, 'negative': 0, 'zero': 0, 'placeholder_le_-99': 0, 'min': 0.262, 'max': 0.524, 'median': 0.262, 'n_unique': 2, 'top_values': {'0.262': 16866, '0.524': 809}}
+done in 51.9 s
+sky pairs: {'1': 0, '3': 6, '10': 67, '30': 120}
+hash pairs <=2: 382 {'0': 31, '1': 0, '2': 351}
+dropped: 416 label conflicts: 124
+groups: 17151 multi-member: 105 max size 3
+                         train   val  test
+Disturbed                  743   159   159
+Merging                   1232   264   264
+Round Smooth              1800   386   385
+In-between Round Smooth   1383   297   297
+Cigar-Shaped Smooth        224    49    49
+Barred Spiral             1405   302   302
+Unbarred Tight Spiral     1255   267   267
+Unbarred Loose Spiral     1778   381   381
+Edge-on without Bulge      982   211   210
+Edge-on with Bulge        1280   273   274
+Total                    12082  2589  2588
+class weights: {'Disturbed': 1.6261, 'Merging': 0.9807, 'Round Smooth': 0.6712, 'In-between Round Smooth': 0.8736, 'Cigar-Shaped Smooth': 5.3938, 'Barred Spiral': 0.8599, 'Unbarred Tight Spiral': 0.9627, 'Unbarred Loose Spiral': 0.6795, 'Edge-on without Bulge': 1.2303, 'Edge-on with Bulge': 0.9439}
+train channel mean/std: [0.16747457 0.16262765 0.15900114] [0.12857397 0.11804452 0.11181052]
+done in 41.4 s
+saved /weka/data/lab/yan/zijian/575/figures/class_distribution.png
+saved /weka/data/lab/yan/zijian/575/figures/sample_grid.png
+/weka/data/lab/yan/zijian/575/src/eda.py:75: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp = ax.boxplot(data, vert=False, widths=0.6, patch_artist=True, showfliers=True,
+/weka/data/lab/yan/zijian/575/src/eda.py:75: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp = ax.boxplot(data, vert=False, widths=0.6, patch_artist=True, showfliers=True,
+saved /weka/data/lab/yan/zijian/575/figures/metadata_by_class.png
+largest/smallest ratio: 7.98
+                         redshift  pxscale
+Disturbed                0.064879    0.262
+Merging                  0.091033    0.262
+Round Smooth             0.092790    0.262
+In-between Round Smooth  0.079709    0.262
+Cigar-Shaped Smooth      0.063892    0.262
+Barred Spiral            0.065937    0.262
+Unbarred Tight Spiral    0.061990    0.262
+Unbarred Loose Spiral    0.074959    0.262
+Edge-on without Bulge    0.035073    0.262
+Edge-on with Bulge       0.074834    0.262
+end=2026-11-10T16:54:06-08:00

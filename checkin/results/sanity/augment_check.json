@@ -1,0 +1,22 @@
+{
+  "centroid_offset_px_median": 4.612959777717508,
+  "centroid_offset_px_max": 27.71576846202131,
+  "labels_shown": [
+    "Disturbed",
+    "Disturbed",
+    "Merging",
+    "Merging",
+    "Round Smooth",
+    "Round Smooth",
+    "In-between Round Smooth",
+    "In-between Round Smooth",
+    "Cigar-Shaped Smooth",
+    "Cigar-Shaped Smooth",
+    "Barred Spiral",
+    "Barred Spiral",
+    "Unbarred Tight Spiral",
+    "Unbarred Tight Spiral",
+    "Unbarred Loose Spiral",
+    "Unbarred Loose Spiral"
+  ]
+}

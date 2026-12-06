@@ -1,0 +1,20 @@
+host=sn14 job=31677427 restart=0 cpus=4 start=2026-11-10T17:07:06-08:00
+NVIDIA A100-PCIE-40GB, 535.274.02, 40960 MiB
+run=vit_small arch=vit_small_patch16_224.augreg_in1k params=21.67M gpu=NVIDIA A100-PCIE-40GB host=sn14 train=12372 eval=2653 steps/epoch=193 cfg={'arch': 'vit_small_patch16_224.augreg_in1k', 'epochs': 15, 'lr': 0.0001, 'wd': 0.05, 'warmup': 2, 'batch': 64, 'drop_path': 0.1, 'weighted': True} mean=[0.5, 0.5, 0.5] std=[0.5, 0.5, 0.5]
+epoch=1 lr=5.026e-05 train_loss=1.578 train_acc=0.437 train_macro_f1=0.4132 val_loss=0.8794 val_acc=0.7003 val_macro_f1=0.6844 epoch_time_s=10.93
+epoch=2 lr=0.0001 train_loss=0.8734 train_acc=0.7083 train_macro_f1=0.6807 val_loss=0.7063 val_acc=0.7505 val_macro_f1=0.7247 epoch_time_s=8.252
+epoch=3 lr=9.855e-05 train_loss=0.7715 train_acc=0.7408 train_macro_f1=0.7144 val_loss=0.677 val_acc=0.8002 val_macro_f1=0.7741 epoch_time_s=8.146
+epoch=4 lr=9.427e-05 train_loss=0.6787 train_acc=0.7753 train_macro_f1=0.7492 val_loss=0.6555 val_acc=0.7814 val_macro_f1=0.7716 epoch_time_s=8.222
+epoch=5 lr=8.743e-05 train_loss=0.5982 train_acc=0.7977 train_macro_f1=0.775 val_loss=0.6041 val_acc=0.8138 val_macro_f1=0.7873 epoch_time_s=8.273
+epoch=6 lr=7.84e-05 train_loss=0.5622 train_acc=0.8055 train_macro_f1=0.7813 val_loss=0.5149 val_acc=0.8243 val_macro_f1=0.8103 epoch_time_s=8.247
+epoch=7 lr=6.773e-05 train_loss=0.5156 train_acc=0.8233 train_macro_f1=0.8018 val_loss=0.5225 val_acc=0.8149 val_macro_f1=0.7963 epoch_time_s=8.295
+epoch=8 lr=5.603e-05 train_loss=0.457 train_acc=0.8392 train_macro_f1=0.8239 val_loss=0.5243 val_acc=0.813 val_macro_f1=0.7934 epoch_time_s=8.361
+epoch=9 lr=4.397e-05 train_loss=0.4219 train_acc=0.8553 train_macro_f1=0.839 val_loss=0.4702 val_acc=0.8534 val_macro_f1=0.8325 epoch_time_s=8.293
+epoch=10 lr=3.227e-05 train_loss=0.3843 train_acc=0.8646 train_macro_f1=0.8519 val_loss=0.4391 val_acc=0.8617 val_macro_f1=0.8521 epoch_time_s=8.305
+epoch=11 lr=2.16e-05 train_loss=0.3344 train_acc=0.8775 train_macro_f1=0.865 val_loss=0.446 val_acc=0.8556 val_macro_f1=0.8429 epoch_time_s=8.305
+epoch=12 lr=1.257e-05 train_loss=0.3069 train_acc=0.8875 train_macro_f1=0.8772 val_loss=0.4443 val_acc=0.8636 val_macro_f1=0.8489 epoch_time_s=8.35
+epoch=13 lr=5.727e-06 train_loss=0.2773 train_acc=0.8991 train_macro_f1=0.8886 val_loss=0.4258 val_acc=0.87 val_macro_f1=0.8578 epoch_time_s=8.306
+epoch=14 lr=1.453e-06 train_loss=0.2686 train_acc=0.9032 train_macro_f1=0.8956 val_loss=0.4232 val_acc=0.8688 val_macro_f1=0.8576 epoch_time_s=8.296
+epoch=15 lr=0 train_loss=0.2558 train_acc=0.9088 train_macro_f1=0.9007 val_loss=0.4233 val_acc=0.8685 val_macro_f1=0.857 epoch_time_s=8.335
+final {'run': 'vit_small', 'arch': 'vit_small_patch16_224.augreg_in1k', 'family': 'pretrained transformer', 'params': 21669514, 'gpu': 'NVIDIA A100-PCIE-40GB', 'host': 'sn14', 'train_time_s': 126.9, 'epochs': 15, 'best_epoch': 13, 'best_val_macro_f1': 0.8577659725001812, 'restarts': 0, 'cfg': {'arch': 'vit_small_patch16_224.augreg_in1k', 'epochs': 15, 'lr': 0.0001, 'wd': 0.05, 'warmup': 2, 'batch': 64, 'drop_path': 0.1, 'weighted': True}, 'norm_mean': [0.5, 0.5, 0.5], 'norm_std': [0.5, 0.5, 0.5], 'torch': '2.5.1+cu121', 'n_train': 12372, 'val_macro_f1_best_ckpt': 0.8577659725001812}
+end=2026-11-10T17:09:29-08:00

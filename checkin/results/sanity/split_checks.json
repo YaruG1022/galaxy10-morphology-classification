@@ -1,0 +1,14 @@
+{
+  "train_val_overlap": 0,
+  "train_test_overlap": 0,
+  "val_test_overlap": 0,
+  "dropped_in_any_split": 0,
+  "covers_all_kept": true,
+  "groups_straddling_splits": 0,
+  "sizes": {
+    "train": 12372,
+    "val": 2653,
+    "test": 2650
+  },
+  "passed": true
+}

@@ -1,0 +1,31 @@
+host=cn184 job=31677402 restart=0 cpus=32 start=2026-11-10T16:54:32-08:00
+rotation sign: 1
+[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.
+[Parallel(n_jobs=32)]: Done   8 tasks      | elapsed:    3.0s
+[Parallel(n_jobs=32)]: Done  44 out of  89 | elapsed:    5.4s remaining:    5.5s
+[Parallel(n_jobs=32)]: Done  62 out of  89 | elapsed:    6.0s remaining:    2.6s
+[Parallel(n_jobs=32)]: Done  80 out of  89 | elapsed:    7.9s remaining:    0.9s
+[Parallel(n_jobs=32)]: Done  89 out of  89 | elapsed:    8.2s finished
+{'N': 17675, 'runtime_s': 8.3, 'n_jobs': 32, 'rotation_sign': 1, 'segmentation_fallbacks': 1, 'noise_fallback_std': 0, 'noise_fallback_floor': 1, 'nan_counts': {'r20': 0, 'r50': 0, 'r80': 0, 'concentration_C': 0, 'asymmetry_A': 1, 'smoothness_S': 0, 'gini_G': 1, 'M20': 0, 'axis_ratio_q': 0, 'seg_area_px': 0, 'color_inner_ch0_ratio': 0, 'color_inner_ch1_ratio': 0, 'color_inner_ch2_ratio': 0, 'color_outer_ch0_ratio': 0, 'color_outer_ch1_ratio': 0, 'color_outer_ch2_ratio': 0, 'color_inner_ch0_minus_ch1': 0, 'color_inner_ch1_minus_ch2': 0, 'color_outer_ch0_minus_ch1': 0, 'color_outer_ch1_minus_ch2': 0}, 'inf_counts': {'r20': 0, 'r50': 0, 'r80': 0, 'concentration_C': 0, 'asymmetry_A': 0, 'smoothness_S': 0, 'gini_G': 0, 'M20': 0, 'axis_ratio_q': 0, 'seg_area_px': 0, 'color_inner_ch0_ratio': 0, 'color_inner_ch1_ratio': 0, 'color_inner_ch2_ratio': 0, 'color_outer_ch0_ratio': 0, 'color_outer_ch1_ratio': 0, 'color_outer_ch2_ratio': 0, 'color_inner_ch0_minus_ch1': 0, 'color_inner_ch1_minus_ch2': 0, 'color_outer_ch0_minus_ch1': 0, 'color_outer_ch1_minus_ch2': 0}, 'astro_medians': {'r20': 11.209787368774414, 'r50': 20.65693473815918, 'r80': 31.962400436401367, 'concentration_C': 2.1992931365966797, 'asymmetry_A': 0.08786138892173767, 'smoothness_S': 0.03748955577611923, 'gini_G': 0.3356076180934906, 'M20': -1.55210542678833, 'axis_ratio_q': 0.651343047618866, 'seg_area_px': 4213.0, 'color_inner_ch0_ratio': 1.0698115825653076, 'color_inner_ch1_ratio': 1.0194594860076904, 'color_inner_ch2_ratio': 0.9036742448806763, 'color_outer_ch0_ratio': 1.020015835762024, 'color_outer_ch1_ratio': 1.0097664594650269, 'color_outer_ch2_ratio': 0.9629077911376953, 'color_inner_ch0_minus_ch1': 0.02427132986485958, 'color_inner_ch1_minus_ch2': 0.0696282684803009, 'color_outer_ch0_minus_ch1': 0.0006870552315376699, 'color_outer_ch1_minus_ch2': 0.01660160906612873}}
+saved /weka/data/lab/yan/zijian/575/figures/gini_m20.png
+/weka/data/lab/yan/zijian/575/src/features.py:263: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp = ax.boxplot(data, vert=False, widths=0.6, patch_artist=True, showfliers=False,
+/weka/data/lab/yan/zijian/575/src/features.py:263: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp = ax.boxplot(data, vert=False, widths=0.6, patch_artist=True, showfliers=False,
+/weka/data/lab/yan/zijian/575/src/features.py:263: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp = ax.boxplot(data, vert=False, widths=0.6, patch_artist=True, showfliers=False,
+saved /weka/data/lab/yan/zijian/575/figures/feature_boxplots.png
+                         concentration_C  asymmetry_A  ...  gini_G    M20
+Disturbed                          2.208        0.146  ...   0.329 -1.525
+Merging                            2.054        0.207  ...   0.345 -1.107
+Round Smooth                       2.201        0.066  ...   0.344 -1.616
+In-between Round Smooth            2.194        0.058  ...   0.358 -1.614
+Cigar-Shaped Smooth                2.327        0.053  ...   0.349 -1.549
+Barred Spiral                      2.101        0.085  ...   0.322 -1.505
+Unbarred Tight Spiral              2.058        0.083  ...   0.318 -1.545
+Unbarred Loose Spiral              2.170        0.115  ...   0.322 -1.550
+Edge-on without Bulge              2.826        0.080  ...   0.323 -1.488
+Edge-on with Bulge                 2.645        0.063  ...   0.340 -1.674
+
+[10 rows x 5 columns]
+end=2026-11-10T16:54:47-08:00

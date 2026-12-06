@@ -1,0 +1,4 @@
+host=cn176 job=31677433 restart=0 cpus=2 start=2026-11-10T17:09:44-08:00
+ index  label  pixel_std  modal_frac split
+ 11475      6        0.0         1.0 train
+pixel std percentiles 0.1/1/50: [13.71226249 16.96222404 27.73127937]

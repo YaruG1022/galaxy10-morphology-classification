@@ -1,0 +1,36 @@
+{
+  "run": "resnet50",
+  "arch": "resnet50.a1_in1k",
+  "family": "pretrained CNN",
+  "params": 23528522,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "host": "sn15",
+  "train_time_s": 147.1,
+  "epochs": 15,
+  "best_epoch": 15,
+  "best_val_macro_f1": 0.8329257422496514,
+  "restarts": 0,
+  "cfg": {
+    "arch": "resnet50.a1_in1k",
+    "epochs": 15,
+    "lr": 0.0003,
+    "wd": 0.05,
+    "warmup": 1,
+    "batch": 64,
+    "drop_path": 0.0,
+    "weighted": true
+  },
+  "norm_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "norm_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "torch": "2.5.1+cu121",
+  "n_train": 12372,
+  "val_macro_f1_best_ckpt": 0.8329257422496514
+}

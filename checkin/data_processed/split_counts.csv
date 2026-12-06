@@ -1,0 +1,12 @@
+,train,val,test
+Disturbed,757,162,162
+Merging,1296,279,278
+Round Smooth,1848,396,396
+In-between Round Smooth,1415,303,303
+Cigar-Shaped Smooth,232,51,50
+Barred Spiral,1428,306,306
+Unbarred Tight Spiral,1277,273,273
+Unbarred Loose Spiral,1820,390,390
+Edge-on without Bulge,993,213,213
+Edge-on with Bulge,1306,280,279
+Total,12372,2653,2650

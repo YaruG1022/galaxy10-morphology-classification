@@ -1,0 +1,106 @@
+{
+  "keys": {
+    "ans": {
+      "shape": [
+        17675
+      ],
+      "dtype": "uint8"
+    },
+    "dec": {
+      "shape": [
+        17675
+      ],
+      "dtype": "float64"
+    },
+    "images": {
+      "shape": [
+        17675,
+        256,
+        256,
+        3
+      ],
+      "dtype": "uint8"
+    },
+    "pxscale": {
+      "shape": [
+        17675
+      ],
+      "dtype": "float64"
+    },
+    "ra": {
+      "shape": [
+        17675
+      ],
+      "dtype": "float64"
+    },
+    "redshift": {
+      "shape": [
+        17675
+      ],
+      "dtype": "float64"
+    }
+  },
+  "N": 17675,
+  "class_counts": {
+    "Disturbed": 1081,
+    "Merging": 1853,
+    "Round Smooth": 2640,
+    "In-between Round Smooth": 2021,
+    "Cigar-Shaped Smooth": 333,
+    "Barred Spiral": 2040,
+    "Unbarred Tight Spiral": 1823,
+    "Unbarred Loose Spiral": 2600,
+    "Edge-on without Bulge": 1419,
+    "Edge-on with Bulge": 1865
+  },
+  "metadata_checks": {
+    "ra": {
+      "nan": 0,
+      "inf": 0,
+      "negative": 0,
+      "zero": 0,
+      "placeholder_le_-99": 0,
+      "min": 0.0072686503074837,
+      "max": 359.95124914658606,
+      "median": 188.0340118408203,
+      "out_of_range": 0
+    },
+    "dec": {
+      "nan": 0,
+      "inf": 0,
+      "negative": 1734,
+      "zero": 0,
+      "placeholder_le_-99": 0,
+      "min": -19.05389984073398,
+      "max": 69.76712799072266,
+      "median": 22.9924259185791,
+      "out_of_range": 0
+    },
+    "redshift": {
+      "nan": 92,
+      "inf": 0,
+      "negative": 1,
+      "zero": 2,
+      "placeholder_le_-99": 0,
+      "min": -0.0001244358,
+      "max": 1.441647,
+      "median": 0.07344477
+    },
+    "pxscale": {
+      "nan": 0,
+      "inf": 0,
+      "negative": 0,
+      "zero": 0,
+      "placeholder_le_-99": 0,
+      "min": 0.262,
+      "max": 0.524,
+      "median": 0.262,
+      "n_unique": 2,
+      "top_values": {
+        "0.262": 16866,
+        "0.524": 809
+      }
+    }
+  },
+  "runtime_s": 51.9
+}

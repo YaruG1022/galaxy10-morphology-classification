@@ -1,0 +1,36 @@
+{
+  "run": "vit_small",
+  "arch": "vit_small_patch16_224.augreg_in1k",
+  "family": "pretrained transformer",
+  "params": 21669514,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "host": "sn14",
+  "train_time_s": 126.9,
+  "epochs": 15,
+  "best_epoch": 13,
+  "best_val_macro_f1": 0.8577659725001812,
+  "restarts": 0,
+  "cfg": {
+    "arch": "vit_small_patch16_224.augreg_in1k",
+    "epochs": 15,
+    "lr": 0.0001,
+    "wd": 0.05,
+    "warmup": 2,
+    "batch": 64,
+    "drop_path": 0.1,
+    "weighted": true
+  },
+  "norm_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "norm_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "torch": "2.5.1+cu121",
+  "n_train": 12372,
+  "val_macro_f1_best_ckpt": 0.8577659725001812
+}

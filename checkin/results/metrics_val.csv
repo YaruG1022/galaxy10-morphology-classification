@@ -1,0 +1,13 @@
+model,display,family,accuracy,macro_f1,balanced_accuracy,roc_auc_ovr_macro,n,params,size_note,train_time_s,tune_time_s,hardware,best_params,restarts,best
+majority,Majority baseline,baseline,0.14926498303807012,0.02597572974745818,0.1,0.5,2653,0,none,0.0,,CPU,{'strategy': 'most_frequent'},,False
+logreg,Logistic regression,classical,0.6174142480211082,0.5946327696144286,0.6296071582843384,0.9193218325401817,2653,710,coefficients,3.9,7.9,CPU,{'C': 1},,False
+knn,k-NN,classical,0.4545797210704862,0.40322703957224065,0.40739076553358944,0.8169851626147905,2653,866040,stored training values (non-parametric),1.5,3.1,CPU,{'n_neighbors': 15},,False
+svm_rbf,SVM (RBF),classical,0.5955522050508858,0.5586848917909949,0.5632494767159664,0.9121754707183284,2653,860039,10886 support vectors,36.2,12.5,CPU,"{'C': 10, 'gamma': 'scale'}",,False
+random_forest,Random forest,classical,0.6637768563889936,0.6381263212177416,0.6404561454716896,0.9269792172742356,2653,1525590,tree nodes,3.6,29.6,CPU,"{'max_depth': None, 'min_samples_leaf': 3}",,False
+xgboost,XGBoost,classical,0.68450810403317,0.6620223223471049,0.6707986155871188,0.9413904842248876,2653,173570,tree nodes in 2090 trees,46.0,179.3,CPU,"{'max_depth': 6, 'n_estimators': 209}",,False
+custom_cnn,Custom CNN,scratch CNN,0.8273652468903129,0.8180204713478562,0.8299255480375324,0.9793333132561631,2653,4719338,trainable parameters,274.8,,NVIDIA A100-PCIE-40GB,best epoch 39/40,0.0,False
+resnet50,ResNet-50,pretrained CNN,0.843950245005654,0.8329257422496514,0.8460203243115314,0.9814647122194732,2653,23528522,trainable parameters,147.1,,NVIDIA A100-PCIE-40GB,best epoch 15/15,0.0,False
+resnet50_noweight,ResNet-50 (no class weights),pretrained CNN,0.8529966076140219,0.8420004589745982,0.8480798310143051,0.9813230563472537,2653,23528522,trainable parameters,146.0,,NVIDIA A100-PCIE-40GB,best epoch 14/15,0.0,False
+convnext_tiny,ConvNeXt-Tiny,pretrained CNN,0.8816434225405202,0.8712243927072894,0.8804120084180914,0.9856907767637368,2653,27827818,trainable parameters,225.9,,NVIDIA A100-PCIE-40GB,best epoch 13/15,0.0,True
+vit_small,ViT-Small,pretrained transformer,0.8699585375047116,0.8577659725001812,0.8664988043736808,0.984399003613859,2653,21669514,trainable parameters,126.9,,NVIDIA A100-PCIE-40GB,best epoch 13/15,0.0,False
+swin_tiny,Swin-Tiny,pretrained transformer,0.8722201281568036,0.8621890799801134,0.8732965850893979,0.9841519666169691,2653,27527044,trainable parameters,258.7,,NVIDIA A100-PCIE-40GB,best epoch 13/15,0.0,False

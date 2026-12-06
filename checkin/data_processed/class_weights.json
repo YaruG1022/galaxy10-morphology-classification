@@ -1,0 +1,38 @@
+{
+  "class_names": [
+    "Disturbed",
+    "Merging",
+    "Round Smooth",
+    "In-between Round Smooth",
+    "Cigar-Shaped Smooth",
+    "Barred Spiral",
+    "Unbarred Tight Spiral",
+    "Unbarred Loose Spiral",
+    "Edge-on without Bulge",
+    "Edge-on with Bulge"
+  ],
+  "train_counts": [
+    757,
+    1296,
+    1848,
+    1415,
+    232,
+    1428,
+    1277,
+    1820,
+    993,
+    1306
+  ],
+  "weights": [
+    1.634346,
+    0.95463,
+    0.669481,
+    0.874346,
+    5.332759,
+    0.866387,
+    0.968833,
+    0.67978,
+    1.245921,
+    0.94732
+  ]
+}

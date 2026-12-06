@@ -1,0 +1,39 @@
+{
+  "run": "custom_cnn_overfit_bs32_ep150",
+  "arch": "custom_cnn",
+  "family": "scratch CNN",
+  "params": 4719338,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "host": "sn15",
+  "train_time_s": 83.5,
+  "epochs": 150,
+  "best_epoch": 72,
+  "best_val_macro_f1": 1.0,
+  "restarts": 0,
+  "cfg": {
+    "arch": "custom_cnn",
+    "epochs": 150,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "warmup": 2,
+    "batch": 32,
+    "drop_path": 0.0,
+    "weighted": true
+  },
+  "norm_mean": [
+    0.16749292923181194,
+    0.16260671374994015,
+    0.15889430773724714
+  ],
+  "norm_std": [
+    0.12873183927110105,
+    0.11801640476098638,
+    0.1115569579615043
+  ],
+  "torch": "2.5.1+cu121",
+  "n_train": 256,
+  "overfit_n": 256,
+  "final_train_acc_eval_mode": 1.0,
+  "last_epoch_train_acc_running": 1.0,
+  "passed": true
+}

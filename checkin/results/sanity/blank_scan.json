@@ -1,0 +1,18 @@
+{
+  "n_std_lt_2": 1,
+  "n_modal_gt_0.5": 1,
+  "std_percentiles_0.1_1_50": [
+    13.71226248550415,
+    16.962224044799804,
+    27.731279373168945
+  ],
+  "suspicious": [
+    {
+      "index": 11475,
+      "label": 6,
+      "pixel_std": 0.0,
+      "modal_frac": 1.0,
+      "split": "train"
+    }
+  ]
+}
