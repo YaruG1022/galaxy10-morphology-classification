@@ -1,6 +1,6 @@
 # Research roadmap
 
-This schedule is carried forward from the October 7, 2026 proposal. Local data preparation v1 and training-only data-level exploration were completed on November 3, 2026. Handcrafted features, training-only preprocessing and handcrafted-feature UMAP are now complete. The local rerun follows the [reproduction protocol](FINAL_EVALUATION_PROTOCOL.md).
+The schedule and checkpoints below come from the October 7, 2026 proposal. The [current status](#current-status) records what the team completed and which results are available here.
 
 | Planned dates (2026) | Stage | Expected deliverable | Initial lead |
 | --- | --- | --- | --- |
@@ -22,17 +22,15 @@ This schedule is carried forward from the October 7, 2026 proposal. Local data p
 
 ## Current status
 
-- [x] Repository and main branch.
-- [x] Planning documents, ignore rules, and collaboration templates.
-- [x] Local data-only dependencies and verified data acquisition.
-- [x] Data inspection, documented visual duplicate review, cleaning manifest, and frozen v1 split.
-- [x] Data v2 split repair: neighboring galaxies that appear in each other's cutouts kept in one partition; 87 assignments changed, per-class counts unchanged, independent validation passed.
-- [ ] Kamiak environment, data transfer, and compute access verification.
-- [x] Training-only data-level exploration: seven reviewed figures, interpretations, aggregate tables, executed notebook, and independent checks.
-- [x] Handcrafted feature v1 matrices, documented proxies and masks, train-only preprocessing, and training handcrafted-feature UMAP.
-- [x] Feature row/provenance/fit validation, targeted regression checks and an executed feature-audit notebook.
-- [ ] Pretrained-representation UMAP with the later pretrained-model module.
-- [x] Implement grouped classical model selection, three-seed training, validation checks and guarded evaluation.
-- [ ] Results, interpretation, report, and slides.
+On November 3 the team completed the [v1 data checks](DATA.md), [exploratory analysis](eda/README.md) and [handcrafted features](features/README.md). The v2 split moved 87 images to keep neighboring cutouts together while preserving class counts in every partition. The model comparison used v2 throughout.
 
-Data preparation and exploratory scripts, pinned data/EDA dependencies, frozen metadata, and an executed exploration notebook are present. See [the EDA record](eda/README.md). Raw data and caches remain local and ignored. Handcrafted features and fitted unsupervised preprocessing are present; see [the feature record](features/README.md). The local reproduction uses `runs/classical_v2/`, `runs/deep_v2/` and `runs/report_v2/` for run artifacts. The original cluster checkpoints are unavailable.
+The report and slides present the December 7 Kamiak experiment. The original cluster checkpoints, per-image predictions and protocol amendments are unavailable here. The report and slides are separate deliverables.
+
+On December 16–17 the local rerun followed the [evaluation protocol](FINAL_EVALUATION_PROTOCOL.md) with a 12-epoch limit. The [results and interpretation](reproduction/README.md) compare five classical models, five image networks and a majority baseline with the report. All 15 network checkpoints and seven classical settings reproduced their validation class predictions. The metadata comparison used validation only.
+
+The [reproduction package](../reproduction/README.md) contains the predictions and training records needed to regenerate the rerun tables and plots. Raw images, caches and model weights stay local.
+
+## Remaining work
+
+- The 40-epoch validation study has training and plotting commands. The local rerun did not repeat it, so the package omits Figure 9.
+- The pretrained-feature projection, model explanations, shared-error gallery, class-weight comparison and error analysis by redshift and pixel scale remain outside this package.

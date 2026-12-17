@@ -42,7 +42,9 @@ The two depth-4 cross-validation scores and the metadata validation run came fro
 
 ## How to verify the run
 
-The [evaluation protocol](../FINAL_EVALUATION_PROTOCOL.md) describes the training and evaluation commands. The code starts from main `6df01b6` and uses the v2 split from `e85fd96`. The local run used an RTX 4060 Laptop GPU, Python 3.12.4, PyTorch 2.8.0 and timm 1.0.19. The original cluster used an A100, Python 3.11, PyTorch 2.5.1 and timm 1.0.31.
+Run `python reproduce_results.py` from the repository root after installing [the plotting dependencies](../../requirements-reproduction.txt). The [reproduction package](../../reproduction/README.md) includes all 42 prediction files, 15 training histories and 15 validation records. The script checks the inputs before regenerating both sets of tables and figures. Results go to `runs/reproduced_v2/`.
+
+The [frozen protocol](../FINAL_EVALUATION_PROTOCOL.md) records the main evaluation. The [current training instructions](../../README.md#reproduce-the-ten-model-comparison) also include the separate depth-4 control described above. The code starts from main `6df01b6` and uses the v2 split from `e85fd96`. The local run used an RTX 4060 Laptop GPU, Python 3.12.4, PyTorch 2.8.0 and timm 1.0.19. The original cluster used an A100, Python 3.11, PyTorch 2.5.1 and timm 1.0.31.
 
 Training ran on December 16–17, 2026, Pacific time. All 15 best checkpoints and seven classical settings reproduced their validation class predictions exactly. The evaluation then scored six classical settings including the baseline and 15 network runs once each. The metadata model stayed out of testing. A separate calculation checked the 55,566 test predictions against the original row IDs and recomputed the class statistics, accuracy, macro F1, balanced accuracy and one-vs-rest area under the ROC curve.
 
@@ -54,4 +56,4 @@ Training ran on December 16–17, 2026, Pacific time. All 15 best checkpoints an
 | H1 and shared errors | [Table 2](table2_h1.csv), [recall by seed](figure08_h1.png), [Jaccard matrix](jaccard.csv), [overlap heatmap](figure10_overlap.png) |
 | Reproducibility | [Input hashes, environments and validation checks](run_record.json), [targets and prediction hashes](summary.json) |
 
-The local `runs/` directory retains checkpoints and individual predictions. Use `python make_report_figures.py --split test` to rebuild the tables and plots from those predictions. The [separate 40-epoch study](../FINAL_EVALUATION_PROTOCOL.md#optional-training-budget-experiment) has runnable training and plotting commands. We did not run that study, so this record has no Figure 9 or measured 40-epoch scores.
+For a newly trained and evaluated model suite, `python make_report_figures.py --split test` reads the local predictions under `runs/`. The [separate 40-epoch study](../FINAL_EVALUATION_PROTOCOL.md#optional-training-budget-experiment) has training and plotting commands. We did not run that study, so this record has no Figure 9 or measured 40-epoch scores.

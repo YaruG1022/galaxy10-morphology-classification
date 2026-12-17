@@ -8,6 +8,17 @@
 
 [12 月复现结果（reproduction results）](docs/reproduction/README.md)列出了与报告逐项对照的分数。ConvNeXt-Tiny 的测试集宏平均 F1 分数（test macro F1 score）为 0.8421，略高于 Swin-Tiny 的 0.8414。Swin-Tiny 的准确率（accuracy）最高，达到 86.27%。
 
+## 用已有预测重建结果
+
+在项目根目录（project root）使用 Python 3.12 执行以下命令。程序会核对[已归档的 72 个文件](reproduction/README.md)，然后重建 12 月 16–17 日的验证集（validation set）和测试集（test set）结果。安装依赖（dependencies）后即可离线运行，无需下载原始数据或使用图形处理器（graphics processing unit, GPU）。
+
+```shell
+python -m pip install -r requirements-reproduction.txt
+python reproduce_results.py
+```
+
+主表保存在 `runs/reproduced_v2/test/table1.csv`。程序会将八张表和测试摘要中的关键数据与[已发布的复现结果（reproduction results）](docs/reproduction/)核对。报告与幻灯片采用 12 月 7 日的 Kamiak 实验。两次实验的数据划分（data split）相同，分数和训练时间有差异。图 9 需要单独完成 40 轮训练（training epochs）。
+
 ## 研究问题
 
 - 从基于手工特征（handcrafted features）的传统模型（classical models）到从头训练的卷积神经网络（CNN）和微调的预训练模型（fine-tuned pretrained models），分类效果会怎样变化？
@@ -76,7 +87,7 @@ data v2 在不改变排除决定和各类别数量的前提下修正了 v1 的�
 
 ## 在本地运行
 
-使用 Python 3.12。先从 [Zenodo](https://zenodo.org/records/10845026) 下载 `Galaxy10_DECals_NoDuplicated.h5`，放入 `data/raw/`。以下命令均在项目根目录执行。
+如需重新训练，在独立环境（isolated environment）中使用 Python 3.12。从 [Zenodo](https://zenodo.org/records/10845026) 下载 `Galaxy10_DECals_NoDuplicated.h5`，放入 `data/raw/`。以下命令均在项目根目录（project root）执行。只需核对已有分数时，请用[上方的重建步骤](#用已有预测重建结果)。
 
 检查原始文件与已保存的数据划分（data split）：
 
@@ -107,7 +118,7 @@ python validate_features.py
 
 ### 复现十种模型的比较
 
-准备好原始特征（raw features）后，在独立环境中安装适合本机显卡的 PyTorch 2.8.0 和 torchvision 0.23.0。初次训练需要下载或事先缓存四套预训练权重（pretrained weights）。以下命令执行至验证（validation）结束。
+准备好原始特征（raw features）后，安装适合本机显卡的 PyTorch 2.8.0 和 torchvision 0.23.0。初次训练需要下载或事先缓存四套预训练权重（pretrained weights）。以下命令执行至验证（validation）结束，包含[评估方案（evaluation protocol）](docs/FINAL_EVALUATION_PROTOCOL.md)确定后补做的元数据对照（metadata comparison）。`python compare_metadata_v2.py` 仅使用训练集（training set）与验证集（validation set），固定树深（tree depth）为 4，结果保存在 `runs/metadata_v2/comparison.json`。
 
 ```shell
 python -m pip install -r requirements-final.txt
@@ -126,7 +137,7 @@ python finalize_v2.py
 python -m unittest discover -s tests -v
 ```
 
-当前机器已准备好项目虚拟环境（virtual environment），也可使用 `.venv\Scripts\python.exe`。特征提取（feature extraction）会处理全部保留图片，耗时取决于机器配置。
+运行完整测试套件（test suite）需要安装训练依赖（training dependencies）。特征提取（feature extraction）会处理全部保留图片，耗时取决于机器配置。
 
 `prepare_data.py` 用于重建筛查和清理过程，默认拒绝覆盖已经完成的固定版本。若要重新检查，应使用新的输出和缓存目录（cache directories），先执行 `--scan-only`，记录复核决定后再执行 `--finalize`；具体说明见[数据记录](docs/DATA.md)。`prepare_split_v2.py` 由 data v1 生成 data v2，同样拒绝覆盖已有版本。
 
@@ -134,6 +145,9 @@ python -m unittest discover -s tests -v
 
 | 路径 | 内容 |
 | --- | --- |
+| [reproduction/inputs/](reproduction/inputs/) | 42 份逐图预测（per-image predictions）和 30 份训练记录（training records） |
+| [docs/reproduction/](docs/reproduction/) | 已核对的分数、与报告的对照和图表 |
+| `runs/reproduced_v2/` | 用 72 个文件在本地重建的表格和图 |
 | `data/raw/` | 原始图片文件，仅保存在本地 |
 | `runs/classical_v2/` | 分组交叉验证（group cross-validation）、选定参数（parameters）、验证与测试预测（predictions） |
 | `runs/deep_v2/` | 各模型与种子（seeds）的检查点（checkpoints）、学习曲线（learning curves）及预测（predictions） |
@@ -162,14 +176,14 @@ python -m unittest discover -s tests -v
 
 ## 团队分工
 
-以下是计划职责，不代表所有工作已经完成：
+项目计划中的分工如下。
 
 - **Yaru Gao：** 数据获取、清理、重复检查、固定数据划分（data split）、探索性分析（EDA）和手工特征（handcrafted features）。
 - **Zhongyan Zhang：** 传统模型（classical models）、参数调优（hyperparameter tuning）和统一评价。
 - **Zijian Zhang：** 深度模型（deep models）、计算任务和可解释性分析（interpretability analysis）。
 - **全体成员：** 错误分析（error analysis）、研究报告和展示。
 
-分工可随项目进展调整。GitHub 协作者邀请尚未配置。
+已完成的工作与后续研究见[项目进度](docs/ROADMAP.md#current-status)。
 
 ## 数据来源与许可
 

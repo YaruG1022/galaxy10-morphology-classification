@@ -16,7 +16,9 @@ Review requests are a team convention. No enforced branch protection or required
 
 Record the dataset version and checksum, cleaning decisions, saved split identifier, random seeds, model checkpoint, preprocessing, tuning settings, compute resources, software versions, and code commit for each experiment.
 
-Fit learned preprocessing on training data only; keep test data out of tuning and model selection. Report failed or inconclusive experiments honestly. Do not mark targets as achieved until measured.
+Fit learned preprocessing on training data only. Keep test data out of tuning and model selection. Report failed or inconclusive experiments honestly. Do not mark targets as achieved until measured.
+
+The [December 16–17 rerun](docs/reproduction/README.md) used the same v2 images as the December 7 Kamiak experiment. Keep the two sets of scores separate. Use the [saved predictions and training records](reproduction/README.md) to check the rerun tables and figures without repeating test inference. Keep new runs under `runs/` and preserve the archived inputs.
 
 ## Ownership
 
@@ -28,4 +30,6 @@ Repository access is managed by the owner. Collaborator usernames must be confir
 
 Respect the source dataset's license and attribution. A repository software license has not yet been selected; the dataset license does not license the team's code.
 
-Codex assisted with repository organization, data audit/preparation/validation scripts, visual screening of duplicate candidates, the exploratory scripts/figures/notebook, and the handcrafted-feature extraction, preprocessing, projection, diagnostics, validation and records. Metadata and EDA records identify this provenance; independent team confirmation is not recorded. Training-only unsupervised preprocessing and projection have been fitted; no research classifier training or performance evaluation has been carried out. Maintain an accurate record of assistance and independently verify the code, decisions and interpretations.
+Codex assisted with repository organization, data audit/preparation/validation scripts, visual screening of duplicate candidates, the exploratory scripts/figures/notebook, and the handcrafted-feature extraction, preprocessing, projection, diagnostics, validation and records. Metadata and EDA records identify this provenance. Independent team confirmation is not recorded.
+
+The v1 feature audit covered training-only preprocessing and unsupervised projection. The later v2 comparison included classifier training, validation and test evaluation. Maintain an accurate record of assistance and independently verify the code, decisions and interpretations.

@@ -72,4 +72,6 @@ These are targets, not promised or observed results.
 
 ## Reproduction
 
-See [the protocol](FINAL_EVALUATION_PROTOCOL.md) for frozen settings, acceptance checks, run commands and differences from the historical study.
+Use the [72 archived files](../reproduction/README.md) to reproduce the December 16–17 scores and figures without training. See the [comparison with the report](reproduction/README.md) for the measured differences from the December 7 study.
+
+The [evaluation protocol](FINAL_EVALUATION_PROTOCOL.md) is the frozen record of the main evaluation. The [current training instructions](../README.md#reproduce-the-ten-model-comparison) include one additional validation step. After classical training, run `python compare_metadata_v2.py` to compare the image-only and metadata models at the same tree depth of 4. This step uses no test predictions.

@@ -8,6 +8,17 @@ The independent reproduction uses the frozen [v2 split](metadata/data_v2/summary
 
 The [December rerun](docs/reproduction/README.md) compares the scores with the report. ConvNeXt-Tiny led on test macro F1 (0.8421), just ahead of Swin-Tiny (0.8414). Swin-Tiny had the highest accuracy (86.27%).
 
+## Rebuild the results without training
+
+Use Python 3.12 from the repository root. These commands verify the [72 archived inputs](reproduction/README.md) and regenerate the December 16–17 validation and test tables and plots. Once the dependencies are installed, the process runs offline without a GPU or a dataset download.
+
+```shell
+python -m pip install -r requirements-reproduction.txt
+python reproduce_results.py
+```
+
+Open `runs/reproduced_v2/test/table1.csv` for the main scores. The script checks eight tables and key test summary fields against the [published rerun](docs/reproduction/). The report and presentation describe the earlier December 7 Kamiak run. They use the same split. Scores and compute times differ between runs. Figure 9 requires separate 40-epoch training.
+
 ## Research questions
 
 - How does classification performance change from classical models on handcrafted features to a scratch CNN and fine-tuned pretrained models?
@@ -76,7 +87,7 @@ Use macro F1 as the primary metric. The classical search fits fresh preprocessin
 
 ## Run locally
 
-Use Python 3.12. Download `Galaxy10_DECals_NoDuplicated.h5` from [Zenodo](https://zenodo.org/records/10845026) and place it under `data/raw/`. Run the following commands from the repository root.
+For a new training run, use Python 3.12 in a fresh environment. Download `Galaxy10_DECals_NoDuplicated.h5` from [Zenodo](https://zenodo.org/records/10845026) and place it under `data/raw/`. Run the following commands from the repository root. To check the archived scores, use the [short procedure above](#rebuild-the-results-without-training).
 
 Check the raw file and saved split:
 
@@ -107,7 +118,7 @@ python validate_features.py
 
 ### Reproduce the ten-model comparison
 
-After preparing the raw features, install the CUDA-enabled PyTorch 2.8.0 and torchvision 0.23.0 builds for your device. Use a fresh environment for a new run. The initial training needs the four pretrained weight files or access to download them. The commands below stop after validation.
+After preparing the raw features, install the CUDA-enabled PyTorch 2.8.0 and torchvision 0.23.0 builds for your device. The initial training needs the four pretrained weight files or access to download them. The commands below stop after validation. They include the depth-4 metadata control added after the [frozen protocol](docs/FINAL_EVALUATION_PROTOCOL.md). The command `python compare_metadata_v2.py` writes `runs/metadata_v2/comparison.json` using training and validation data only.
 
 ```shell
 python -m pip install -r requirements-final.txt
@@ -125,7 +136,7 @@ Run the existing test cases:
 python -m unittest discover -s tests -v
 ```
 
-A project virtual environment is prepared on the current machine and can be invoked as `.venv\Scripts\python.exe`. Feature extraction processes every retained image; runtime depends on the machine.
+The full test suite uses the training dependencies. Feature extraction processes every retained image and runtime depends on the machine.
 
 `prepare_data.py` rebuilds screening and preparation and refuses to overwrite a completed frozen version. To review again, use new output/cache directories, run `--scan-only`, record review decisions, and then run `--finalize`; see [the data record](docs/DATA.md). `prepare_split_v2.py` derives data v2 from data v1 and also refuses to overwrite a frozen version.
 
@@ -133,6 +144,9 @@ A project virtual environment is prepared on the current machine and can be invo
 
 | Path | Contents |
 | --- | --- |
+| [reproduction/inputs/](reproduction/inputs/) | 42 saved predictions and 30 training records for the December rerun |
+| [docs/reproduction/](docs/reproduction/) | Verified scores, report comparisons and figures |
+| `runs/reproduced_v2/` | Local tables and plots rebuilt from the 72 saved files |
 | `data/raw/` | Raw image file, kept locally |
 | `runs/classical_v2/` | Grouped folds, selected parameters, validation and test predictions |
 | `runs/deep_v2/` | Model and seed directories, checkpoints, learning curves, predictions |
@@ -161,14 +175,14 @@ Raw data, large matrices, and local environments are excluded by `.gitignore` an
 
 ## Team responsibilities
 
-These are planned responsibilities, not a statement that every task is complete:
+The project plan assigned the following responsibilities.
 
 - **Yaru Gao:** data acquisition, cleaning, duplicate checks, shared split, exploratory analysis, and handcrafted features.
 - **Zhongyan Zhang:** classical models, hyperparameter tuning, and shared evaluation.
 - **Zijian Zhang:** deep models, compute jobs, and interpretability analysis.
 - **All members:** error analysis, research report, and presentation.
 
-Responsibilities may change as the project develops. GitHub collaborator invitations have not been configured.
+The [roadmap](docs/ROADMAP.md#current-status) records completed work and remaining studies.
 
 ## Data sources and licensing
 
