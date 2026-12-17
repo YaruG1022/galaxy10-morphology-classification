@@ -12,6 +12,7 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import compare_metadata_v2 as metadata
 import evaluate_classical_v2 as evaluation
 import train_classical_v2 as training
 
@@ -86,6 +87,30 @@ class ClassicalV2Tests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "no longer matches"):
                 evaluation.require_gate(out, {"config": "b"})
 
+    def test_metadata_comparison_matches_depth_when_main_uses_six(self):
+        train = synthetic_rows(0, 200)
+        val = synthetic_rows(200, 50)
+        choices = {"xgboost": {"params": {"max_depth": 6}},
+                   training.ABLATION: {"params": {"max_depth": 4}}}
+        predictions = {training.ABLATION: np.eye(10)[val.y]}
+        artifacts = ({"config.json": "synthetic"}, choices, predictions)
+        with (TemporaryDirectory() as folder, patch.object(training, "ROOT", Path(folder)),
+              patch.object(training, "OUTPUT", Path(folder)),
+              patch.object(metadata, "check_artifacts", return_value=artifacts),
+              patch.object(training, "load_rows", return_value={"train": train, "validation": val}) as load,
+              patch.object(training, "fit_model") as fit,
+              patch.object(training, "probabilities", return_value=np.eye(10)[(val.y + 1) % 10])):
+            for k in range(1, 6):
+                training.save_json(Path(folder) / f"fold_{k}.json", {
+                    "scores": {"xgboost": [0.5, 0.8], training.ABLATION: [0.6]}})
+            result = metadata.compare()
+            load.assert_called_once_with(("train", "validation"))
+            fit.assert_called_once()
+            self.assertEqual(fit.call_args.args[:2], ("xgboost", {"max_depth": 4}))
+            self.assertEqual(fit.call_args.args[2].shape[1], 118)
+            self.assertEqual(result["xgboost"]["cv_mean"], 0.5)
+            self.assertEqual(result["validation_macro_f1_gain"], 1.0)
+
     def test_synthetic_end_to_end_resumption_gate_and_test_lock(self):
         # Never load project data, including when testing the explicit confirmation path.
         data = {"train": synthetic_rows(0, 200), "validation": synthetic_rows(200, 50),
@@ -113,6 +138,10 @@ class ClassicalV2Tests(unittest.TestCase):
             training.train(out, jobs=1)
             with patch.object(training, "fit_model", side_effect=AssertionError("unexpected refit")):
                 training.train(out, jobs=1)
+                with patch.object(training, "ROOT", out), patch.object(training, "OUTPUT", out):
+                    matched = metadata.compare()
+                    self.assertEqual(matched["max_depth"], 4)
+                    self.assertEqual(matched["xgboost"]["validation"]["examples"], 50)
             self.assertTrue(evaluation.evaluate(out)["passed"])
             self.assertNotIn(("test",), requests)
             self.assertFalse(any(out.glob("*/test_*")))
