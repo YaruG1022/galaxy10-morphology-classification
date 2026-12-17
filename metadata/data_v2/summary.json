@@ -1,0 +1,121 @@
+{
+  "status": "data_preparation_v2_complete_with_documented_limits",
+  "base_version": "data_v1",
+  "base_summary_sha256": "46f48b6e89eab1f79f5e2dd8a0ee2c084b22a13c100fd4b9009ab0811782402b",
+  "seed": 42,
+  "raw_count": 17675,
+  "included_count": 17655,
+  "excluded_count": 20,
+  "exclusions_unchanged_from_base": true,
+  "included_class_counts": [
+    1080,
+    1844,
+    2640,
+    2021,
+    333,
+    2039,
+    1821,
+    2597,
+    1417,
+    1863
+  ],
+  "split": {
+    "train": {
+      "count": 12359,
+      "fraction": 0.7000283205890683,
+      "class_counts": [
+        756,
+        1291,
+        1848,
+        1415,
+        233,
+        1427,
+        1275,
+        1818,
+        992,
+        1304
+      ]
+    },
+    "validation": {
+      "count": 2650,
+      "fraction": 0.1500991220617389,
+      "class_counts": [
+        162,
+        277,
+        396,
+        303,
+        50,
+        306,
+        273,
+        390,
+        213,
+        280
+      ]
+    },
+    "test": {
+      "count": 2646,
+      "fraction": 0.14987255734919286,
+      "class_counts": [
+        162,
+        276,
+        396,
+        303,
+        50,
+        306,
+        273,
+        389,
+        212,
+        279
+      ]
+    }
+  },
+  "target_ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "linking_rule": "Two retained images are linked when either image centre lies inside the other image's 256 x 256 cutout: both tangent-plane offsets (RA*cos Dec and Dec) are below the larger half-width, 128 px times the pixel scale (33.5 arcsec at 0.262 arcsec/px, 67.1 arcsec at 0.524 arcsec/px). Data v1 candidate pairs are also linked. Groups are connected components.",
+  "allocation": "Start from the data v1 assignment. Move every group that spans partitions into the partition holding most of its members (ties prefer train, validation, test). Restore the v1 per-class counts by moving randomly chosen ungrouped images of the same class from partitions with a surplus to partitions with a deficit (numpy default_rng(seed)).",
+  "neighbor_pairs": 114,
+  "neighbor_pairs_crossing_base_split": 47,
+  "multi_sample_groups": 112,
+  "images_in_multi_sample_groups": 225,
+  "largest_group": 3,
+  "groups_crossing_base_split": 47,
+  "neighbor_pairs_crossing_splits": 0,
+  "rows_changed_from_base": 87,
+  "rows_changed_by_reason": {
+    "neighbor group consolidated": 47,
+    "quota restored": 40
+  },
+  "training_rows_changed": 80,
+  "original_index_convention": "Zero-based row number in verified raw HDF5; never renumber after exclusions",
+  "raw_md5": "a920094d5e470e3705f4691c0d6dff54",
+  "manifest_sha256": "c8b8ab6862805dfc496d8d7dc258c671150ee1d4e9fa52e1f724a6ba0c62c648",
+  "artifact_sha256": {
+    "changes_from_v1.csv": "8470a8f8c06043ec21da7739beccd2d5a0e8293c5969529d8936f24794304b21",
+    "neighbor_pairs.csv": "616dd6cdcbd42ee24d0319f8056d920cea74cf3f49af7750e1e1e0a601ea9967",
+    "sample_manifest.csv": "c8b8ab6862805dfc496d8d7dc258c671150ee1d4e9fa52e1f724a6ba0c62c648",
+    "test_indices.json": "ff114dacb26c2204ecd9849105e6f212f12f967da26f688ea2a1d70a3ed893c3",
+    "train_indices.json": "c0bfea4bface762ab6d9426e2a16aa2435cdb1bc1499f38e2703f0d6de4fa7ed",
+    "validation_indices.json": "e18484afadb4c309efa1ff98d90834aaecb924fe2d979396be60b7c58102c7b3"
+  },
+  "prepared_by": "Zijian Zhang with Claude Code assistance; not independently reviewed by the team",
+  "script_sha256": "7fe07c1130d6f1aa27a51a1af1fa4c156c745b9574bd37025ab08bdb495a4c22",
+  "software": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "h5py": "3.16.0"
+  },
+  "remaining_limits": [
+    "Finite thresholds cannot prove that all near-duplicates have been found.",
+    "pHash can match different smooth galaxies; candidates are not automatically deleted.",
+    "Orientation screening covers rotations by multiples of 90 degrees and flips; it is not invariant to arbitrary crops.",
+    "Hash-only matches must also pass aligned-thumbnail correlation, RMSE and dHash thresholds; weak hash-only matches remain recorded but are not grouped. These screening thresholds are engineering choices, not calibrated duplicate probabilities.",
+    "Neighbor links use catalogue centres and nominal cutout sizes. A source visible only near a cutout edge is not linked, and a link does not mean the two images show the same galaxy.",
+    "Grouping is conservative: it removes no image and only constrains partition membership.",
+    "Data v1 exploratory statistics and handcrafted-feature preprocessing were fitted on v1 training rows; refit training-only steps on the v2 training rows before use."
+  ],
+  "no_training_statistics_fitted": true
+}

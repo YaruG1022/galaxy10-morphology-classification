@@ -1,0 +1,30 @@
+{
+  "raw_count": 17675,
+  "retained": 17655,
+  "excluded": 20,
+  "split_counts": {
+    "train": 12359,
+    "validation": 2650,
+    "test": 2646
+  },
+  "neighbor_pairs_checked": 114,
+  "v1_candidate_pairs_checked": 0,
+  "multi_sample_groups": 112,
+  "rows_changed_from_v1": 87,
+  "all_recorded_hashes_match": true,
+  "raw_md5_matches": true,
+  "manifest_rows_match_raw": true,
+  "exclusions_and_flags_unchanged_from_v1": true,
+  "complete_disjoint_membership": true,
+  "class_counts_equal_v1": true,
+  "neighbor_pairs_reproduced": true,
+  "neighbor_pairs_crossing_splits": 0,
+  "v1_candidate_pairs_crossing_splits": 0,
+  "groups_spanning_splits": 0,
+  "manifest_group_ids_match": true,
+  "changes_recorded_exactly": true,
+  "changes_explained": true,
+  "assignment_reproduced_from_v1_and_seed": true,
+  "all_checks_passed": true,
+  "validation_script_sha256": "b01c3ae99043e5d585df1f0eb0a834c81610cf74637e53720ef0c61765703f6a"
+}
