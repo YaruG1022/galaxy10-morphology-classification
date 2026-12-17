@@ -6,6 +6,8 @@ Use the ten-class Galaxy10 DECaLS image dataset to compare classical classifiers
 
 The independent reproduction uses the frozen [v2 split](metadata/data_v2/summary.json), five classical models, five image networks and a majority baseline. The [evaluation protocol](docs/FINAL_EVALUATION_PROTOCOL.md) describes the fixed settings and differences from the original cluster run. Previous v1 runs remain separate.
 
+The [December rerun](docs/reproduction/README.md) compares the scores with the report. ConvNeXt-Tiny led on test macro F1 (0.8421), just ahead of Swin-Tiny (0.8414). Swin-Tiny had the highest accuracy (86.27%).
+
 ## Research questions
 
 - How does classification performance change from classical models on handcrafted features to a scratch CNN and fine-tuned pretrained models?
@@ -110,6 +112,7 @@ After preparing the raw features, install the CUDA-enabled PyTorch 2.8.0 and tor
 ```shell
 python -m pip install -r requirements-final.txt
 python train_classical_v2.py --jobs 4
+python compare_metadata_v2.py
 python run_deep_suite.py --device cuda
 python finalize_v2.py
 ```

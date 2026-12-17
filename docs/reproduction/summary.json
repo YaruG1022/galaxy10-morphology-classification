@@ -1,0 +1,92 @@
+{
+  "split": "test",
+  "images": 2646,
+  "deep_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "purpose": "Independent reproduction. Validation criteria are descriptive only.",
+  "h1_rule": "Reconstructed from Table 2. Both transformer gains must exceed the largest individual pretrained model's sample SD for that class.",
+  "h1_supported": false,
+  "criteria": {
+    "deep_model": "convnext_tiny",
+    "classical_model": "xgboost",
+    "T1": {
+      "accuracy": 0.8595364071554549,
+      "macro_f1": 0.8420591814052502,
+      "met": true
+    },
+    "T2": {
+      "gain": 0.17557823484650836,
+      "met": true
+    },
+    "T3": {
+      "minimum_recall": 0.5864197530864198,
+      "class": "Disturbed",
+      "met": false
+    },
+    "scratch_minus_classical": 0.015034239971710384,
+    "fine_tuned_minus_scratch": 0.16054399487479798
+  },
+  "overlap_deep_seed": 42,
+  "all_wrong": 96,
+  "all_correct": 857,
+  "all_wrong_by_class": {
+    "Disturbed": 31,
+    "Merging": 2,
+    "Round smooth": 4,
+    "In-between smooth": 1,
+    "Cigar smooth": 2,
+    "Barred spiral": 16,
+    "Unbarred tight": 10,
+    "Unbarred loose": 27,
+    "Edge-on, no bulge": 2,
+    "Edge-on, bulge": 1
+  },
+  "budget_40": "Not included",
+  "prediction_sha256": {
+    "classical_v2/majority/test_predictions.csv": "13e31339f69e686aee0edd1f6d94bc8845738f25117e7f180bf025047c3e6d69",
+    "classical_v2/logreg/test_predictions.csv": "0f1d20e9c3372824efbf56fea8619a574de6d3a8db3a7cbbb0bef59c2ff68aa0",
+    "classical_v2/knn/test_predictions.csv": "9d94639429ad29a13a4a0156bd15daba97be9ca84900a9669ef3bbf34f2955e0",
+    "classical_v2/svm/test_predictions.csv": "5b0516cd8edfdd2db899cf4dd7405c9a414cb32d4d63ad83e071ece32e7f638f",
+    "classical_v2/random_forest/test_predictions.csv": "2dc21f3e775a62abbab5ac3a0e996294af154e7306a71f02f71cd85a8296a2b1",
+    "classical_v2/xgboost/test_predictions.csv": "ce1608e59bbd3af059320b9a0c6d37cd7aa7189324c0fbfeed5533a521c365bd",
+    "deep_v2/scratch_cnn/seed_42/test_predictions.csv": "66494a46f8bf059db40987e1d63b68f4971d6c83e599a040ffe628def3997542",
+    "deep_v2/scratch_cnn/seed_123/test_predictions.csv": "d2243d01e99ff04071bf3110955f51e275c9706cdcd8291b33b8dde4726d1ceb",
+    "deep_v2/scratch_cnn/seed_2026/test_predictions.csv": "266b6279b75501a95e2814af3ae8e1f45e482b0a9b793c70ccdded03bf90f721",
+    "deep_v2/resnet50/seed_42/test_predictions.csv": "adc7863e8be48ff3921021f5aec53f6d1043c25c7680c2e5d599a405b58a25c7",
+    "deep_v2/resnet50/seed_123/test_predictions.csv": "59269ad098f2689805c5c24d4145435a5caf3ea759c9e14b97d460a5013c089d",
+    "deep_v2/resnet50/seed_2026/test_predictions.csv": "92c8a933ca97fefad713b3a1321322bb0981063fca7b5513113c20cf12207d59",
+    "deep_v2/convnext_tiny/seed_42/test_predictions.csv": "3bf35e3792438f5ee05b8c308d270d83a33b7cded4edb73a969e7b276a751902",
+    "deep_v2/convnext_tiny/seed_123/test_predictions.csv": "8d585ab82ec10d3d91c35df9fd0a53f15017608f4d3fef204c802f9fb1700d73",
+    "deep_v2/convnext_tiny/seed_2026/test_predictions.csv": "526e0b8fead582512df72f3d6d7c55b246dd013b51442c5be3ec055042121415",
+    "deep_v2/vit_small/seed_42/test_predictions.csv": "c78a3aa2c41366fd5febbeda0ba3305a15a70de250ea7a4fb6a275c40858ba16",
+    "deep_v2/vit_small/seed_123/test_predictions.csv": "d1069d9056d7d18b2e773c6024231332e5409c6709624acb475960584119ce1c",
+    "deep_v2/vit_small/seed_2026/test_predictions.csv": "aca1376ada2f269b1ff180769f4e179e515727818cca16aabc9f273a655bd6e4",
+    "deep_v2/swin_tiny/seed_42/test_predictions.csv": "7217a2c114f32d64a18addceffb3ad97b0d79cb824b29b58197ead3528b6011c",
+    "deep_v2/swin_tiny/seed_123/test_predictions.csv": "30669e14b042ed47545e79e2d0d73ab509040a96bd490eed61b1182b6f48a433",
+    "deep_v2/swin_tiny/seed_2026/test_predictions.csv": "a67fe2f758712798d622cdb1f2f31a18fa972c0467604f82c45815d373212636",
+    "classical_v2/majority/validation_predictions.csv": "873f310c53fd9b449edbe19390a721a49ab2342ad089c26ee6a274c83dad85f6",
+    "classical_v2/logreg/validation_predictions.csv": "fcf7dd85dba9e654aa30b8a795b2f4a80813d18a754be9101dfa40e4b971dba9",
+    "classical_v2/knn/validation_predictions.csv": "debf0614703220df2a456bc5445068978a96760eb2df7d2cf6658125e8c05574",
+    "classical_v2/svm/validation_predictions.csv": "5000523338177f9e9a85a0b9e4e732eea1140a603b81b1ebd13b3a0c53c80df0",
+    "classical_v2/random_forest/validation_predictions.csv": "82b171b53179e8bf84aaeb37cc3b742f1e6aa2cdf0915facd09572791028640b",
+    "classical_v2/xgboost/validation_predictions.csv": "df2440599570aaaadc32e00681a1534710b813ac4dcbf39f5d93c770cfbc9058",
+    "deep_v2/scratch_cnn/seed_42/validation_predictions.csv": "c170ebaa88fc4b1b944700b373469d1e1fb21d908219a892e56915c8034175ac",
+    "deep_v2/scratch_cnn/seed_123/validation_predictions.csv": "2c6383c1c0b250904fc5fc97b50a70f04a5122ad8bdb8ec7eab5b960c5e795a1",
+    "deep_v2/scratch_cnn/seed_2026/validation_predictions.csv": "c4262a519a3de3fcf4ee255dd514b15931297867e171995ab8b8a6cb0aacb27e",
+    "deep_v2/resnet50/seed_42/validation_predictions.csv": "c5329c0717ad878fe40b5c7a669285d2e079f32b3d69fdb2de89937c144513f6",
+    "deep_v2/resnet50/seed_123/validation_predictions.csv": "0235e35309e440a353c68b9c48ac7686960c966a9f5536981bb1159244e88477",
+    "deep_v2/resnet50/seed_2026/validation_predictions.csv": "5f073b47929df5a401aebb3466f13cff5b8f56a153e73fb931e62d8127a9e1d0",
+    "deep_v2/convnext_tiny/seed_42/validation_predictions.csv": "a3fc7bfea5bd0bf4ef00cc628ba98f39df2e4e4b0d02c504ccf94c5a5e57ee0f",
+    "deep_v2/convnext_tiny/seed_123/validation_predictions.csv": "1b1353300ecceeab434aaf7a28f20b5086c4c92eb995ffd941b4078c19dc7dd6",
+    "deep_v2/convnext_tiny/seed_2026/validation_predictions.csv": "df82d7333a63f54d8cca4b1c94735d3f4693358ffac4adab75787a2bbb46efb3",
+    "deep_v2/vit_small/seed_42/validation_predictions.csv": "bc481bf6bc91100a31d9b8438b8283b96b08c7857bc784da7199da72af739b63",
+    "deep_v2/vit_small/seed_123/validation_predictions.csv": "056c6576d5936c3d89794f3b1535a81f426603c3b3c323f1503a3cb7a0c11a67",
+    "deep_v2/vit_small/seed_2026/validation_predictions.csv": "eb1aae82a3c620207137e9616a21feeaf100458ff44c18e4a52cedf3d36eb1a8",
+    "deep_v2/swin_tiny/seed_42/validation_predictions.csv": "d4b142aefda6f8618531a767700ce6ab3c308489a8072a38f850c08970d8c2bc",
+    "deep_v2/swin_tiny/seed_123/validation_predictions.csv": "3f148f3807fa737e0304f4acb121b38ebe2a794138505d2319b6c28d54694c48",
+    "deep_v2/swin_tiny/seed_2026/validation_predictions.csv": "b921b85713375694056c153f577850f4d3beb6ee5ffcf7188cf6dcd8bf28ab54"
+  }
+}

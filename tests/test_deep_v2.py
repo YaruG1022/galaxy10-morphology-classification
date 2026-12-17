@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -12,7 +13,8 @@ import torch
 from torch.utils.data import DataLoader, TensorDataset
 
 import evaluate_deep_v2 as ev
-from train_deep import write_predictions
+import run_deep_suite as suite
+from train_deep import parse_args, write_predictions
 
 
 class DeepEvaluationTests(unittest.TestCase):
@@ -20,6 +22,29 @@ class DeepEvaluationTests(unittest.TestCase):
         scratch = TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         self.base = Path(scratch.name)
+
+    def test_optional_budget_launches_fresh_training_for_all_seeds(self):
+        source = self.base / "synthetic.h5"
+        source.touch()
+        for patience in (0, 4):
+            output = self.base / f"study_{patience}"
+            argv = ["run_deep_suite.py", "--epochs", "40", "--patience", str(patience),
+                    "--output-dir", str(output), "--data-path", str(source)]
+            with (patch.object(sys, "argv", argv), patch.object(suite, "_read_splits", return_value=({}, "v2")),
+                  patch.object(suite.subprocess, "run") as launch, patch("builtins.print")):
+                suite.main()
+            self.assertEqual(launch.call_count, 15)
+            seen = set()
+            for call in launch.call_args_list:
+                command = call.args[0]
+                self.assertEqual(Path(command[2]).name, "train_deep.py")
+                with patch.object(sys, "argv", command[2:]):
+                    args = parse_args()
+                self.assertEqual((args.epochs, args.patience, args.resume), (40, patience, False))
+                self.assertEqual(args.output_dir, output / args.model / f"seed_{args.seed}")
+                self.assertEqual(args.lr, suite.LEARNING_RATES[args.model])
+                seen.add((args.model, args.seed))
+            self.assertEqual(seen, {(m, s) for m in suite.LEARNING_RATES for s in (42, 123, 2026)})
 
     def test_failure_or_changed_inputs_cannot_pass(self):
         inputs = {"files": {"a": "hash"}}

@@ -6,6 +6,8 @@
 
 本次复现（reproduction）使用固定的 [v2 数据划分（data split）](metadata/data_v2/summary.json)，比较五种传统模型（classical models）、五种图像网络（image networks）和多数类基线（majority-class baseline）。[评估方案（evaluation protocol）](docs/FINAL_EVALUATION_PROTOCOL.md) 记录了实验设置与原集群运行（cluster run）的差异。旧版 v1 结果单独保留。
 
+[12 月复现结果（reproduction results）](docs/reproduction/README.md)列出了与报告逐项对照的分数。ConvNeXt-Tiny 的测试集宏平均 F1 分数（test macro F1 score）为 0.8421，略高于 Swin-Tiny 的 0.8414。Swin-Tiny 的准确率（accuracy）最高，达到 86.27%。
+
 ## 研究问题
 
 - 从基于手工特征（handcrafted features）的传统模型（classical models）到从头训练的卷积神经网络（CNN）和微调的预训练模型（fine-tuned pretrained models），分类效果会怎样变化？
@@ -110,6 +112,7 @@ python validate_features.py
 ```shell
 python -m pip install -r requirements-final.txt
 python train_classical_v2.py --jobs 4
+python compare_metadata_v2.py
 python run_deep_suite.py --device cuda
 python finalize_v2.py
 ```

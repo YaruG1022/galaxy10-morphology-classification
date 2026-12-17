@@ -1,0 +1,20 @@
+{
+  "accuracy": 0.6966037735849057,
+  "balanced_accuracy": 0.684958948971168,
+  "config_sha256": "5695bc231703339309524e903019a2009cdf4fc82eccb7ce8eba43883548d923",
+  "examples": 2650,
+  "macro_f1": 0.6799463755660204,
+  "model": "xgboost_metadata",
+  "prediction_sha256": "80e4b01e44521880673e653d1da58005cf11b9bd4e09eab612dcc220b46cb490",
+  "roc_auc": 0.9457884262764942,
+  "selection": {
+    "candidate_means": [
+      0.6702919913868575
+    ],
+    "mean_macro_f1": 0.6702919913868575,
+    "params": {
+      "max_depth": 4
+    },
+    "sd_macro_f1": 0.003554557702804791
+  }
+}
