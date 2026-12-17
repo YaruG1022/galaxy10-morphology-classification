@@ -4,7 +4,7 @@
 
 使用 Galaxy10 DECaLS 的十类星系图片，比较基于手工特征（handcrafted features）的传统分类方法、从头训练的卷积神经网络（Convolutional Neural Network, CNN），以及预训练卷积神经网络（pretrained CNNs）和视觉变换器（vision transformers）。
 
-**当前进度：数据准备、探索性数据分析（Exploratory Data Analysis, EDA）和手工特征工程（handcrafted feature engineering）已完成；分类模型训练（classifier training）与性能评价（performance evaluation）尚未开始。** 原始文件有 17,675 张图片，清理后保留 17,655 张。前三个模块的记录、图表和已执行的交互式笔记本（notebooks）已保存在本项目中。
+本次复现（reproduction）使用固定的 [v2 数据划分（data split）](metadata/data_v2/summary.json)，比较五种传统模型（classical models）、五种图像网络（image networks）和多数类基线（majority-class baseline）。[评估方案（evaluation protocol）](docs/FINAL_EVALUATION_PROTOCOL.md) 记录了实验设置与原集群运行（cluster run）的差异。旧版 v1 结果单独保留。
 
 ## 研究问题
 
@@ -13,7 +13,7 @@
 - 不同模型容易混淆哪些类别和图片？
 - 按类别加权的训练（class-weighted training）能否改善少数类别的表现？
 
-## 计划比较的方法
+## 比较的方法
 
 | 类型 | 方法 |
 | --- | --- |
@@ -24,7 +24,7 @@
 
 另设始终预测最多类别的基准方法（majority-class baseline），用于检查结果，不计入上述十种方法。
 
-## 已完成的三个模块
+## 数据与特征（data and features）
 
 ### 1. 数据准备（data preparation）
 
@@ -32,17 +32,19 @@
 
 共排除 20 张图片：1 张所有像素值相同的图片、17 张冗余截图，以及 2 张相互重叠但类别标注冲突的图片。最终保留 17,655 张。原始文件保持不变，排除决定记录在样本清单（sample manifest）中。重复筛查有范围限制，不能保证所有重复情况均已消除。
 
-所有方法必须使用同一份固定数据划分（data split）：
+所有方法必须使用同一份固定数据划分（data split），当前版本为 data v2：
 
 | 用途 | 图片数 | 原始行号文件（original-row index file） |
 | --- | ---: | --- |
-| 训练集（training set） | 12,359 | [train_indices.json](metadata/data_v1/train_indices.json) |
-| 验证集（validation set） | 2,650 | [validation_indices.json](metadata/data_v1/validation_indices.json) |
-| 测试集（test set） | 2,646 | [test_indices.json](metadata/data_v1/test_indices.json) |
+| 训练集（training set） | 12,359 | [train_indices.json](metadata/data_v2/train_indices.json) |
+| 验证集（validation set） | 2,650 | [validation_indices.json](metadata/data_v2/validation_indices.json) |
+| 测试集（test set） | 2,646 | [test_indices.json](metadata/data_v2/test_indices.json) |
 
 比例约为 70/15/15，随机种子（random seed）为 42。上述文件保存的是从 0 开始的原始行号（original row indices），图片仍从同一个原始文件读取，没有复制成三个图片文件夹。
 
-完整记录见[数据说明](docs/DATA.md)，逐张图片的保留、排除及划分记录见 [sample_manifest.csv](metadata/data_v1/sample_manifest.csv)。
+data v2 在不改变排除决定和各类别数量的前提下修正了 v1 的划分。相邻的星系（大多属于同一个并合系统）会出现在彼此的切图里，v1 把其中 47 组分到了不同的划分。data v2 让每组只属于一个划分，在 17,655 个分配中改动了 87 个：验证集和测试集各替换约 1% 的图片（23 张和 24 张），训练集替换 40 张。data v1 保持不变，用于溯源。下文的探索性分析和特征模块基于 v1 训练集计算，建模前需要在 v2 训练集上重新拟合只用训练集的预处理。
+
+完整记录见[数据说明](docs/DATA.md)，逐张图片的保留、排除及划分记录见 [sample_manifest.csv](metadata/data_v2/sample_manifest.csv)。
 
 ### 2. 探索性数据分析（EDA）
 
@@ -60,19 +62,15 @@
 
 - 类别标注（class labels）、原始行号（original row indices）、红移（redshift）、像素尺度（pixel scale）和天空坐标（sky coordinates）均不作为输入特征（input features）。
 - 训练图片中没有出现无法计算的数值描述量；2,082 张图片的目标掩膜（target masks）触及预设检测边界，占 16.85%。
-- 固定的 64 个主成分（principal components）保留了标准化纹理数据方差（variance）的 42.03%。这是预先固定的设置，尚未通过分类实验确定效果。
+- 固定的 64 个主成分（principal components）保留了标准化纹理数据方差（variance）的 42.03%。本次复现固定保留 64 个分量，在每个训练折（training fold）内重新拟合（fit）。
 - 形态代理量（morphology proxies）来自显示合成图（display composites），不是经过天文标定的物理测量。
 - 训练特征的统一流形逼近与投影（Uniform Manifold Approximation and Projection, UMAP）只用于观察二维分布，没有使用类别标注（class labels）参与拟合（fitting），不能作为分类性能证据。预训练表示（pretrained representations）的统一流形逼近与投影（UMAP）尚未完成。
 
 记录见[特征说明](docs/features/README.md)、[固定配置](configs/features_v1.json)和 [02_handcrafted_features.ipynb](notebooks/02_handcrafted_features.ipynb)。
 
-## 后续评价规则
+## 评估规则（evaluation rules）
 
-以宏平均 F1 分数（macro-averaged F1 score）作为主要指标，并报告各类别召回率（per-class recall）。测试集（test set）保留到方案确定后进行最终评价；深度模型（deep models）计划各运行三个随机种子（random seeds），具体取值尚未确定。
-
-后续交叉验证（cross-validation）必须将**原始描述量（raw descriptors）**传给 `galaxy_features.py` 中的 `make_model_pipeline(estimator)`，并将整条处理流水线（pipeline）放入 `GridSearchCV`。这样，每个训练折（training fold）都会重新学习填补、标准化和降维参数，避免数据泄漏（data leakage）。不要直接用已按完整训练集处理过的特征进行内部交叉验证（inner cross-validation）。
-
-已保存的完整训练集预处理器（preprocessor）用于最终训练及对留出数据的推断（held-out inference）。详细规则见[实验计划](docs/EXPERIMENT_PLAN.md)。
+主要指标为宏平均 F1 分数（macro-averaged F1 score）。传统模型（classical models）使用原始描述量（raw descriptors），在分层分组五折交叉验证（stratified five-fold group cross-validation）的每个训练折（training fold）中重新拟合预处理器（preprocessor）。深度模型（deep models）使用 42、123 和 2026 三个随机种子（random seeds）。模型选择（model selection）只使用训练集（training set）与验证集（validation set）。原项目已经使用过测试集（test set），本次评估的是同一批图片上结果的可复现性（reproducibility）。
 
 ## 在本地运行
 
@@ -84,9 +82,10 @@
 python -m pip install -r requirements-data.txt
 python check_data.py
 python validate_data_preparation.py
+python validate_data_v2.py --output runs/data_v2/validation_report.json
 ```
 
-`check_data.py` 检查未修改的原始文件，因此仍会报告已记录的原始问题。`validate_data_preparation.py` 检查清理记录、原始文件校验值（checksum）和固定数据划分（data split），包括是否完整、是否互不重叠，以及已知重复候选（duplicate candidates）是否跨越不同划分。
+`check_data.py` 检查未修改的原始文件，因此仍会报告已记录的原始问题。`validate_data_preparation.py` 检查清理记录、原始文件校验值（checksum）和固定数据划分（data split），包括是否完整、是否互不重叠，以及已知重复候选（duplicate candidates）是否跨越不同划分。`validate_data_v2.py` 独立重新计算相邻星系之间的关联，并检查 v2 划分：排除决定和各类别数量不变，没有关联组跨越不同划分，相对 v1 的每处改动都有记录，且能由 v1 和随机种子复现。
 
 重新生成探索性分析（EDA）：
 
@@ -104,7 +103,21 @@ python build_features.py
 python validate_features.py
 ```
 
-运行现有检查用例（test cases）：
+### 复现十种模型的比较
+
+准备好原始特征（raw features）后，在独立环境中安装适合本机显卡的 PyTorch 2.8.0 和 torchvision 0.23.0。初次训练需要下载或事先缓存四套预训练权重（pretrained weights）。以下命令执行至验证（validation）结束。
+
+```shell
+python -m pip install -r requirements-final.txt
+python train_classical_v2.py --jobs 4
+python run_deep_suite.py --device cuda
+python finalize_v2.py
+```
+
+如需在两组验证通过后执行一次测试（test），运行 `python finalize_v2.py --confirm-test`。已有预测（predictions）时，运行 `python make_report_figures.py --split test` 即可重新生成结果表与图。独立的 40 轮补充实验（training-budget study）和两套 Python 环境的用法见[评估方案（evaluation protocol）](docs/FINAL_EVALUATION_PROTOCOL.md)。
+
+以下命令运行项目检查用例（test cases）。
+
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -112,14 +125,18 @@ python -m unittest discover -s tests -v
 
 当前机器已准备好项目虚拟环境（virtual environment），也可使用 `.venv\Scripts\python.exe`。特征提取（feature extraction）会处理全部保留图片，耗时取决于机器配置。
 
-`prepare_data.py` 用于重建筛查和清理过程，默认拒绝覆盖已经完成的固定版本。若要重新检查，应使用新的输出和缓存目录（cache directories），先执行 `--scan-only`，记录复核决定后再执行 `--finalize`；具体说明见[数据记录](docs/DATA.md)。分类模型训练命令将在对应模块实现后添加。
+`prepare_data.py` 用于重建筛查和清理过程，默认拒绝覆盖已经完成的固定版本。若要重新检查，应使用新的输出和缓存目录（cache directories），先执行 `--scan-only`，记录复核决定后再执行 `--finalize`；具体说明见[数据记录](docs/DATA.md)。`prepare_split_v2.py` 由 data v1 生成 data v2，同样拒绝覆盖已有版本。
 
 ## 文件位置
 
 | 路径 | 内容 |
 | --- | --- |
 | `data/raw/` | 原始图片文件，仅保存在本地 |
-| `metadata/data_v1/` | 固定数据划分（data split）、样本清单（sample manifest）、清理决定及校验记录 |
+| `runs/classical_v2/` | 分组交叉验证（group cross-validation）、选定参数（parameters）、验证与测试预测（predictions） |
+| `runs/deep_v2/` | 各模型与种子（seeds）的检查点（checkpoints）、学习曲线（learning curves）及预测（predictions） |
+| `runs/report_v2/` | 固定输入（frozen inputs）、评估指标（evaluation metrics）、与报告的对照和图表 |
+| `metadata/data_v1/` | 最初的固定数据划分（data split）、样本清单（sample manifest）、清理决定及校验记录，保留用于溯源 |
+| `metadata/data_v2/` | 当前的固定数据划分（在 v1 基础上让相邻星系组只属于一个划分）、样本清单、相邻星系对、相对 v1 的改动及校验记录 |
 | `data/processed/preparation_v1/` | 本地缩略图缓存（thumbnail cache）及图片复核表 |
 | `docs/eda/` | 探索性分析（EDA）的图表、统计表和解释 |
 | `data/processed/eda_v1/` | 本地逐张图片诊断（per-image diagnostics）及缓存数组（cached arrays） |
@@ -134,7 +151,7 @@ python -m unittest discover -s tests -v
 | [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE) | 任务和实验模板 |
 | [.gitignore](.gitignore) | 本地环境、密钥、数据、模型产物（model artifacts）及 `AGENTS.md` 的忽略规则（ignore rules） |
 
-`metadata/data_v1/` 中的 `review_decisions.json` 记录排除决定和复核来源；`summary.json` 记录数量、随机种子（random seed）、文件哈希值（file hashes）和筛查限制。
+`metadata/data_v1/` 中的 `review_decisions.json` 记录排除决定和复核来源；`summary.json` 记录数量、随机种子（random seed）、文件哈希值（file hashes）和筛查限制。`metadata/data_v2/` 中的 `neighbor_pairs.csv` 列出 114 对相关联的图片，`changes_from_v1.csv` 列出 87 处改动及原因。
 
 `data/processed/features_v1/` 中的 `raw_features.npz` 保存原始描述量（raw descriptors）；`train_features.npz`、`validation_features.npz`、`test_features.npz` 保存各部分已经处理的 118 维特征（features）。类别和原始行号另存，不包含在输入数组 `X` 中。标量特征表（scalar feature table）中的 `original_index`、`label` 和 `split` 同样只是附带信息，不是模型输入。
 

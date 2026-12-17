@@ -1,6 +1,6 @@
 # Collaboration
 
-The repository contains planning materials, local data preparation v1, training-only exploratory analysis and handcrafted feature v1 exports. Use the frozen sample indices and review the decisions in [the data record](docs/DATA.md) before feature extraction or modeling. Classifier experiments remain pending. Use raw descriptors and fold-local `make_model_pipeline` for future cross-validation; do not cross-validate the full-training-preprocessed exports.
+Use the v2 indices and the [evaluation protocol](docs/FINAL_EVALUATION_PROTOCOL.md) for model training and evaluation. The [data record](docs/DATA.md) explains the neighbor groups. Only raw image descriptors can be shared across splits. Refit each preprocessing transform within each training fold.
 
 ## Changes
 

@@ -1,0 +1,6 @@
+# Python 3.12. Install torch and torchvision for your hardware first.
+-r requirements-features.txt
+-r requirements-deep.txt
+xgboost==3.2.0
+torch==2.8.0
+torchvision==0.23.0

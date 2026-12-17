@@ -1,11 +1,11 @@
 # Experiment plan
 
-Local data preparation v1 and training-only data-level exploration are complete; see [DATA.md](DATA.md), [the EDA record](eda/README.md), and `metadata/data_v1/summary.json`. Handcrafted feature extraction, training-only preprocessing and handcrafted-feature UMAP are also complete; see [the feature record](features/README.md). Classifier training, pretrained-representation exploration and performance findings remain planned.
+Local data preparation v1 and training-only data-level exploration are complete; see [DATA.md](DATA.md), [the EDA record](eda/README.md), and `metadata/data_v1/summary.json`. Data v2 repairs the v1 split so that neighboring galaxies appearing in each other's cutouts stay in one partition; see `metadata/data_v2/summary.json`. Handcrafted feature extraction, training-only preprocessing and handcrafted-feature UMAP are also complete; see [the feature record](features/README.md). The [final evaluation protocol](FINAL_EVALUATION_PROTOCOL.md) records the settings used for the local rerun.
 
 ## Fair comparison and leakage control
 
-- All ten models must use the frozen v1 original-row indices in `metadata/data_v1/`: 12,359 train / 2,650 validation / 2,646 test, approximately 70/15/15.
-- Split seed is fixed at 42, before any model evaluation. The v1 split must not be regenerated to improve results.
+- All ten models must use the frozen v2 original-row indices in `metadata/data_v2/`: 12,359 train / 2,650 validation / 2,646 test, approximately 70/15/15. Data v1 is kept for provenance.
+- Split seed is fixed at 42, before any model evaluation. The split must not be changed to improve results. Data v2 changed only the assignments needed to keep neighbor groups together, by a fixed rule and seed, without reference to any model result.
 - Keep the held-out test partition closed until the model choices and comparison procedure are frozen.
 - Fit feature scaling and principal component analysis (PCA) on training data only. During cross-validation, fit these steps within each training fold.
 - Apply augmentation to deep-model training data only.
@@ -16,22 +16,22 @@ Local data preparation v1 and training-only data-level exploration are complete;
 
 Color statistics and band differences in the center and outskirts; concentration, asymmetry, and smoothness; Gini coefficient and M20; image-moment shape measures; and histogram of oriented gradients (HOG) on downsampled grayscale images with PCA reduction.
 
-Feature v1 definitions are fixed in `configs/features_v1.json` and documented in `docs/features/README.md`: 54 scalar/quality descriptors, 1,764 HOG values, and 64 retained HOG PCA components, yielding 118 processed inputs. Morphology and color descriptors are explicitly display-composite proxies, not calibrated astronomical measurements. The count of 64 was fixed before observing explained variance. The exported preprocessing instance fits only the 12,359 training rows; future cross-validation must refit the entire `make_model_pipeline` inside each training fold.
+Feature v1 definitions are fixed in `configs/features_v1.json` and documented in `docs/features/README.md`: 54 scalar/quality descriptors, 1,764 HOG values, and 64 retained HOG PCA components, yielding 118 processed inputs. Morphology and color descriptors are explicitly display-composite proxies, not calibrated astronomical measurements. The count of 64 was fixed before observing explained variance. The exported preprocessing instance fits only the 12,359 training rows; the classical search refits the preprocessing inside each training fold.
 
 ## Classical models
 
-Multinomial logistic regression, k-nearest neighbors, a support vector machine with a radial basis function kernel, random forest, and XGBoost. Tune with five-fold stratified cross-validation on the training partition. Use class balancing where the model supports it; document alternatives for models without a class-weight option.
+Multinomial logistic regression, k-nearest neighbors, a support vector machine with a radial basis function kernel, random forest, and XGBoost. Tune with five-fold stratified group cross-validation on the training partition. Use class balancing where the model supports it; document alternatives for models without a class-weight option.
 
 ## Deep models
 
 - Scratch model: custom CNN with five convolutional blocks.
 - Pretrained CNNs: ResNet-50 and ConvNeXt-Tiny.
 - Pretrained transformers: ViT-Small/16 and Swin-Tiny.
-- Planned input resolution: 224 x 224, resized from 256 x 256.
-- Planned training: AdamW, cosine learning-rate schedule, class-weighted cross-entropy, early stopping on validation macro F1, and mixed precision.
-- Planned augmentation: rotations and horizontal/vertical flips.
+- Input resolution: 224 x 224, resized from 256 x 256.
+- Training: AdamW, cosine learning-rate schedule, class-weighted cross-entropy, early stopping on validation macro F1, and mixed precision.
+- Training augmentation samples the eight symmetries of a square via transposition and horizontal and vertical flips.
 - Scratch normalization uses training-set channel statistics. Pretrained normalization must match the selected pretrained weights; the proposal expects ImageNet normalization.
-- Three distinct training seeds per deep model; values and checkpoint identifiers remain to be chosen.
+- The training seeds are 42, 123, and 2026. See the protocol for weight identifiers and training budgets.
 
 The approximate model-size pairings in the proposal are ResNet-50 versus ViT-Small/16 and ConvNeXt-Tiny versus Swin-Tiny. Size matching alone does not isolate architecture: record differences in pretraining and training recipes when interpreting the comparison.
 
@@ -41,13 +41,13 @@ Primary metric: macro F1.
 
 Also report accuracy, balanced accuracy, per-class precision/recall/F1, normalized confusion matrices, macro one-vs-rest receiver operating characteristic area under the curve (ROC-AUC), trainable parameters, and training time. Document how valid probabilities or decision scores are obtained for each model.
 
-Report deep-model means and standard deviations over three seeds. Class balance, training-image grids/averages, pixel distributions and metadata context are complete in `docs/eda/`. Training-only, unsupervised uniform manifold approximation and projection (UMAP) of handcrafted features is complete in `docs/features/`. Pretrained-feature UMAP, learning curves, per-class recall comparisons, gradient-weighted class activation mapping (Grad-CAM), attention maps, and error galleries remain planned with the corresponding model modules.
+Report deep-model means and standard deviations over three seeds. Class balance, training-image grids/averages, pixel distributions and metadata context are complete in `docs/eda/`. Training-only, unsupervised uniform manifold approximation and projection (UMAP) of handcrafted features is complete in `docs/features/`. The reporting script produces learning curves, per-class recall, confusion matrices and error overlaps. Pretrained-feature UMAP, saliency maps and the gallery are outside this rerun.
 
 ### Hypothesis H1
 
 The proposal predicts higher transformer recall for Disturbed and Merging galaxies than for the pretrained CNNs. Report the class-level results and run variation whichever direction the comparison takes. Use the global-attention ViT and local-window Swin results to examine the hypothesis.
 
-The proposal compares performance differences with run-to-run variation. This is a descriptive criterion, not a formal significance test; define the exact aggregation and comparison rule before final evaluation.
+The protocol defines a descriptive comparison against run-to-run variation before test evaluation.
 
 ### Proposed success targets
 
@@ -70,11 +70,6 @@ These are targets, not promised or observed results.
 | Compute limits | Consider smaller models and shorter runs; any switch to Galaxy MNIST requires an explicit scope decision |
 | Duplicate leakage across partitions | Remove duplicates, replace the split, and repeat affected experiments |
 
-## Decisions to resolve before implementation
+## Reproduction
 
-- Data v1 screening thresholds and match-review decisions are recorded in DATA.md and `metadata/data_v1/`; any changed data decision requires a new version.
-- Three training seeds remain to be selected; the data split seed is already fixed at 42.
-- Model checkpoint names, pretrained-data sources, and software versions.
-- Hyperparameter search spaces, compute budgets, and stopping rules.
-- H1 aggregation and uncertainty reporting.
-- A frozen test-evaluation procedure, including any probability calibration.
+See [the protocol](FINAL_EVALUATION_PROTOCOL.md) for frozen settings, acceptance checks, run commands and differences from the historical study.
