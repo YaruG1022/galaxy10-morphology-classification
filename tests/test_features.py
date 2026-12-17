@@ -1,7 +1,11 @@
 """Numerical, geometry, schema and training-only regression tests."""
 from copy import deepcopy
+import csv
+from hashlib import sha256
+import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 import numpy as np
@@ -22,6 +26,28 @@ def elliptical_image():
 
 
 class FeatureTests(unittest.TestCase):
+    def test_generated_feature_report_matches_frozen_record(self):
+        from build_features import write_report
+
+        root = Path(__file__).resolve().parents[1]
+        metadata = root / "metadata/features_v1"
+        summary = json.loads((metadata / "summary.json").read_bytes())
+        relative = "docs/features/README.md"
+        expected = (root / relative).read_bytes()
+        self.assertEqual(sha256(expected).hexdigest(), summary["artifact_sha256"][relative])
+
+        with (metadata / "training_quality.csv").open(encoding="utf-8", newline="") as stream:
+            quality = list(csv.DictReader(stream))
+        for row in quality:
+            row["training_missing_count"] = int(row["training_missing_count"])
+        with TemporaryDirectory() as folder:
+            output = Path(folder) / relative
+            output.parent.mkdir(parents=True)
+            write_report(Path(folder), summary, quality,
+                         json.loads((metadata / "preprocessing.json").read_bytes()),
+                         json.loads((metadata / "config.json").read_bytes()))
+            self.assertEqual(output.read_bytes(), expected)
+
     def test_gini_known_values(self):
         self.assertAlmostEqual(gini_coefficient([1,1,1]),0)
         self.assertAlmostEqual(gini_coefficient([0,0,4]),1)

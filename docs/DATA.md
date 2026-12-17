@@ -140,11 +140,11 @@ Per-class counts in every partition are identical to v1 (see the table above). O
 
 `validate_data_v2.py` recomputes the links with a declination sweep instead of a KD-tree. It then checks the recorded hashes and the raw MD5; exclusions, labels and redshift flags unchanged from v1; complete, disjoint membership; per-class counts equal to v1; no linked pair or group across partitions; every change from v1 recorded and explained; and that the assignment is reproduced from v1 and the seed. The original record is `metadata/data_v2/validation_report.json`. The rerun explicitly checks boolean predicates separately from zero violation counts.
 
-### Downstream impact
+### How the v2 models use the v1 features
 
-- Use the v2 index files for all models.
-- The EDA statistics and the handcrafted-feature preprocessing were fitted on the v1 training rows. Raw per-image descriptors are unchanged, but refit training-only steps (imputation, scaling, PCA and scratch-model normalization) on the v2 training rows and regenerate partition-split feature exports.
-- Rerun any experiment that used the v1 split.
+The [feature report](features/README.md) is a generated record of the v1 split. Its checksum is part of the v1 feature manifest. Keep notes about later splits here so that rebuilding the report preserves them.
+
+The v2 split replaces 40 of the 12,359 training images. The classical models reuse only the raw per-image descriptors, indexed by the original HDF5 row. They refit imputation, scaling and PCA within each v2 training fold and then on the v2 training set for the final fit. The scratch network uses channel statistics from v2 training images. The v1 partition exports and exploratory plots still describe the original split.
 
 ### Files
 
