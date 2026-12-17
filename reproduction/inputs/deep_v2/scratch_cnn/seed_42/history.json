@@ -1,0 +1,134 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 1.942718744277954,
+    "validation_loss": 1.7563378810882568,
+    "validation_float32_retry": false,
+    "macro_f1": 0.31453160347374065,
+    "accuracy": 0.3471698113207547,
+    "balanced_accuracy": 0.3657933118140776,
+    "learning_rate": 0.001,
+    "seconds": 75.95640959999946
+  },
+  {
+    "epoch": 2,
+    "train_loss": 1.706513524055481,
+    "validation_loss": 1.6900670528411865,
+    "validation_float32_retry": false,
+    "macro_f1": 0.34850875935173187,
+    "accuracy": 0.39245283018867927,
+    "balanced_accuracy": 0.41680946575668126,
+    "learning_rate": 0.0009829629131445341,
+    "seconds": 49.58547570000155
+  },
+  {
+    "epoch": 3,
+    "train_loss": 1.5141369104385376,
+    "validation_loss": 1.3658387660980225,
+    "validation_float32_retry": false,
+    "macro_f1": 0.46632967276921133,
+    "accuracy": 0.5060377358490566,
+    "balanced_accuracy": 0.4702545921160687,
+    "learning_rate": 0.0009330127018922195,
+    "seconds": 49.821863199998916
+  },
+  {
+    "epoch": 4,
+    "train_loss": 1.373179316520691,
+    "validation_loss": 1.3657207489013672,
+    "validation_float32_retry": false,
+    "macro_f1": 0.5312843464386352,
+    "accuracy": 0.5509433962264151,
+    "balanced_accuracy": 0.5550105882668083,
+    "learning_rate": 0.0008535533905932737,
+    "seconds": 49.96127470000283
+  },
+  {
+    "epoch": 5,
+    "train_loss": 1.2574536800384521,
+    "validation_loss": 1.3622658252716064,
+    "validation_float32_retry": false,
+    "macro_f1": 0.5033968012564864,
+    "accuracy": 0.5267924528301887,
+    "balanced_accuracy": 0.5782439427768452,
+    "learning_rate": 0.00075,
+    "seconds": 49.89447629999995
+  },
+  {
+    "epoch": 6,
+    "train_loss": 1.171866536140442,
+    "validation_loss": 1.1201143264770508,
+    "validation_float32_retry": false,
+    "macro_f1": 0.6022364695402807,
+    "accuracy": 0.6173584905660378,
+    "balanced_accuracy": 0.6177717699783818,
+    "learning_rate": 0.0006294095225512604,
+    "seconds": 50.01293550000264
+  },
+  {
+    "epoch": 7,
+    "train_loss": 1.0946416854858398,
+    "validation_loss": 1.0473798513412476,
+    "validation_float32_retry": false,
+    "macro_f1": 0.6075446168951937,
+    "accuracy": 0.6422641509433962,
+    "balanced_accuracy": 0.6519412623992136,
+    "learning_rate": 0.0005,
+    "seconds": 50.035784100000456
+  },
+  {
+    "epoch": 8,
+    "train_loss": 1.0339990854263306,
+    "validation_loss": 0.9805862903594971,
+    "validation_float32_retry": false,
+    "macro_f1": 0.64798266266949,
+    "accuracy": 0.6739622641509434,
+    "balanced_accuracy": 0.6908830853173644,
+    "learning_rate": 0.0003705904774487397,
+    "seconds": 50.10125789999802
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.9747045040130615,
+    "validation_loss": 0.9138447046279907,
+    "validation_float32_retry": false,
+    "macro_f1": 0.6959483781646724,
+    "accuracy": 0.7143396226415094,
+    "balanced_accuracy": 0.718809475432523,
+    "learning_rate": 0.0002500000000000001,
+    "seconds": 50.05304640000031
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.9388777017593384,
+    "validation_loss": 0.9732159972190857,
+    "validation_float32_retry": false,
+    "macro_f1": 0.6486613445382126,
+    "accuracy": 0.6815094339622642,
+    "balanced_accuracy": 0.7004793726416264,
+    "learning_rate": 0.00014644660940672628,
+    "seconds": 50.06494290000046
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.902442455291748,
+    "validation_loss": 0.9045807123184204,
+    "validation_float32_retry": false,
+    "macro_f1": 0.6670256414822096,
+    "accuracy": 0.6924528301886792,
+    "balanced_accuracy": 0.7112516807260938,
+    "learning_rate": 6.698729810778065e-05,
+    "seconds": 49.876245300001756
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.8902136087417603,
+    "validation_loss": 0.8635399341583252,
+    "validation_float32_retry": false,
+    "macro_f1": 0.6922356405243159,
+    "accuracy": 0.7158490566037736,
+    "balanced_accuracy": 0.7319779666312382,
+    "learning_rate": 1.70370868554659e-05,
+    "seconds": 49.82549229999859
+  }
+]

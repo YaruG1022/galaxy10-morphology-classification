@@ -9,3 +9,6 @@
 
 # Preserve generated SVG bytes used by the EDA output checksums.
 /docs/eda/figures/*.svg -text -whitespace
+
+# The rerun checksums include the original line endings of each exported file.
+/reproduction/inputs/** -text whitespace=cr-at-eol

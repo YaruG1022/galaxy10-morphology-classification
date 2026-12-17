@@ -1,0 +1,5 @@
+# Python 3.12. Recompute scores and plots from the archived predictions.
+numpy==2.2.6
+scipy==1.14.0
+scikit-learn==1.6.1
+matplotlib==3.10.7

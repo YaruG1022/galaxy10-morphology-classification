@@ -1,0 +1,79 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.8857325315475464,
+    "validation_loss": 0.5734949111938477,
+    "validation_float32_retry": false,
+    "macro_f1": 0.7872635950490509,
+    "accuracy": 0.810188679245283,
+    "balanced_accuracy": 0.7986080708164072,
+    "learning_rate": 0.0002,
+    "seconds": 90.0298428999995
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.5597617626190186,
+    "validation_loss": 0.5232177972793579,
+    "validation_float32_retry": false,
+    "macro_f1": 0.7876079807863328,
+    "accuracy": 0.8166037735849057,
+    "balanced_accuracy": 0.820430211882351,
+    "learning_rate": 0.00019659258262890683,
+    "seconds": 43.4753297999996
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.46519747376441956,
+    "validation_loss": 0.4632417857646942,
+    "validation_float32_retry": false,
+    "macro_f1": 0.8482046227638274,
+    "accuracy": 0.8539622641509435,
+    "balanced_accuracy": 0.8633386096121148,
+    "learning_rate": 0.0001866025403784439,
+    "seconds": 43.30721379999886
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.4109194874763489,
+    "validation_loss": 0.4934759736061096,
+    "validation_float32_retry": false,
+    "macro_f1": 0.8110934092202605,
+    "accuracy": 0.8320754716981132,
+    "balanced_accuracy": 0.8084848707690021,
+    "learning_rate": 0.00017071067811865476,
+    "seconds": 43.28602210000099
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.3489784598350525,
+    "validation_loss": 0.47355228662490845,
+    "validation_float32_retry": false,
+    "macro_f1": 0.8129350437965085,
+    "accuracy": 0.8332075471698113,
+    "balanced_accuracy": 0.8478854076559801,
+    "learning_rate": 0.00015000000000000001,
+    "seconds": 43.30758280000009
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.2920593023300171,
+    "validation_loss": 0.42233362793922424,
+    "validation_float32_retry": false,
+    "macro_f1": 0.8372971298196697,
+    "accuracy": 0.8622641509433963,
+    "balanced_accuracy": 0.8605250243712973,
+    "learning_rate": 0.0001258819045102521,
+    "seconds": 43.323200599999836
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.24437177181243896,
+    "validation_loss": 0.4268631637096405,
+    "validation_float32_retry": false,
+    "macro_f1": 0.8432174819521358,
+    "accuracy": 0.8630188679245283,
+    "balanced_accuracy": 0.8648139156951032,
+    "learning_rate": 0.00010000000000000002,
+    "seconds": 43.31301119999989
+  }
+]
